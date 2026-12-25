@@ -1,0 +1,41 @@
+<!-- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_taxijob/tree/f386f56bd3e07e1dd0123dd2fd3e476726513919 - what was changed: README.md of this folder. -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <script src="jquery.js"></script>
+        <!--bestrp:own-->
+        <link rel="stylesheet" href="meter.css" />
+        <title>Taxi Meter</title>
+    <link rel="stylesheet" href="https://cfx-nui-bestrp_ui/web/qbx_taxijob.css" onerror="var l=this;setTimeout(function(){l.replaceWith(l.cloneNode())},3000)"></head>
+    <body>
+        <div class="container">
+            <div class="g5-meter">
+                <div class="panel">
+                    <div class="box box1">
+                        <div class="toggle-meter-btn">
+                            <p>Stopped</p>
+                        </div>
+                    </div>
+                    <div class="box box2">
+                        <span id="total-price">$ 0.00</span>
+                        <span id="total-price-label">Total Price $</span>
+                    </div>
+                    <div class="bottom-row">
+                        <div class="box box3">
+                            <span id="total-price-per-100m">$ 0.00</span>
+                            <span id="total-price-per-100m-label">Price p/ mile</span>
+                        </div>
+                        <div class="box box4">
+                            <span id="total-distance">0.0 mi</span>
+                            <span id="total-distance-label">Total Distance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="./meter.js"></script>
+    </body>
+</html>

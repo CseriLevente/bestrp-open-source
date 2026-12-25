@@ -1,0 +1,52 @@
+<!-- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_police/tree/7fa438fc175443692e87739a9140f0c6b770f98f - what was changed: README.md of this folder. -->
+<html>
+    <head>
+        <link rel="stylesheet" href="main.css">
+        <!--bestrp:own-->
+        <script src="jquery.js"></script>
+    <link rel="stylesheet" href="https://cfx-nui-bestrp_ui/web/qbx_police.css" onerror="var l=this;setTimeout(function(){l.replaceWith(l.cloneNode())},3000)"></head>
+    <body style="background:rgb(0,0,0,0.0)">
+        <div id="camcontainer" v-show="camerasOpen">
+            <div id="camlabel">{{ cameraLabel }}</div>
+            <div id="camdatelabel">{{ dateLabel }}</div>
+            <div id="camtimelabel">{{ timeLabel }}</div>
+            <div id="iplabel">{{ ipLabel }}</div>
+            <div id="connectedlabel" class="connected">{{ connectLabel }}</div>
+            <div id="blockscreen"></div>
+        </div>
+        <div id="fingerprint">
+            <div class="fingerprint-container">
+                <img src="./fingerprint.png" alt="fingerprint" class="fingerprint-frame">
+                <div class="fingerprint-id">
+                    Fingerprint ID
+                    <p>No result</p>
+                </div>
+                <div class="take-fingerprint"></div>
+            </div>
+        </div>
+        <div id="helicontainer">
+            <div class="vehicleinfo">
+                <div class="heli-model">
+                    <p>MODEL: COSAGNETTI</p>
+                </div>
+                <div class="heli-street">
+                    <p>Spanish Ave | Lagunas Pl</p>
+                </div>
+                <div class="heli-plate">
+                    <p>PLATE: 01AGB123</p>
+                </div>
+                <div class="heli-speed">
+                    <p>420 km/h</p><!--bestrp:look-->
+                </div>
+                <div class="heli-rectangle"></div>
+            </div>
+            <div class="scan">
+                <div class="scanBar"></div>
+            </div>
+        </div>
+        <!--bestrp:own-->
+        <!--bestrp:own-->
+        <script src="vue.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

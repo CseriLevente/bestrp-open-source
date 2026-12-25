@@ -1,0 +1,129 @@
+<!-- Written by BestRP, 2026-12-25; GPL-3.0, like the script it belongs to. -->
+<!DOCTYPE html>
+<!-- BestRP: the lock of a till and the keypad of a safe. It takes the place of the page that comes with qbx_storerobbery and speaks the same
+     messages. Look: bestrp_ui/web/qbx_storerobbery.css. GPL-3.0, like the script it belongs to. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store robbery</title>
+<style>[hidden] { display: none !important; }</style>
+<link rel="stylesheet" href="https://cfx-nui-bestrp_ui/web/qbx_storerobbery.css" onerror="var l=this;setTimeout(function(){l.replaceWith(l.cloneNode())},3000)">
+</head>
+<body>
+<section id="lock" class="window" hidden>
+  <h1>Pick the lock</h1>
+  <div class="plate">
+    <div class="core"></div>
+    <div class="wrench"></div>
+    <div class="pick"><i></i><i></i></div>
+  </div>
+  <p>Aim with the mouse, hold A or D to turn the lock</p>
+</section>
+<section id="safe" class="window" hidden>
+  <h1>Enter the code</h1>
+  <output></output>
+  <div class="keys"></div>
+  <p>* clears the code, # confirms it</p>
+</section>
+<script>
+const at = q => document.querySelector(q);
+const lock = at('#lock'), safe = at('#safe'), code = at('#safe output'), pick = at('.pick');
+const tell = (what, data = {}) => fetch(`https://${GetParentResourceName()}/${what}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+/* ---- the till's lock: somewhere in the half circle is the place where the pick lets it turn. The nearer the pick, the further it turns;
+   where it stops, the pick suffers. ---- */
+const HALF = 90, SPOT = 4, REACH = 45;          // degrees: to each side; so near is right; from here on it hardly turns
+const SPEED = 120, SUFFERS = 150, LASTS = 5;    // degrees a second; the pick suffers once in so many ms, and breaks the fifth time
+const TURN = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight'];
+const somewhere = () => Math.random() * 2 * HALF - HALF;
+let place = somewhere(), aim = 0, turned = 0, left = LASTS, held = false, open = false, last = 0, hurt = 0, mouse = null;
+
+function show() {
+  pick.style.transform = `rotate(${aim}deg)`;
+  lock.style.setProperty('--turned', turned + 'deg');
+}
+function end(what) {                            // the script takes the page away; the next lock is a new one
+  open = held = false;
+  left = LASTS;
+  tell(what);
+}
+function step(now) {
+  if (!open) return;
+  const s = Math.min(now - last, 100) / 1000;
+  last = now;
+  if (held) {
+    const away = Math.max(0, Math.abs(aim - place) - SPOT);
+    const goes = HALF * Math.max(.02, 1 - away / REACH);
+    turned = Math.min(turned + SPEED * s, goes);
+    if (turned >= HALF) { place = somewhere(); show(); return end('success'); }
+    if (turned >= goes && now - hurt >= SUFFERS) {
+      hurt = now;
+      pick.classList.remove('hurt'); void pick.offsetWidth; pick.classList.add('hurt');
+      if (--left <= 0) {
+        open = held = false;
+        pick.classList.add('broken');
+        setTimeout(end, 700, 'fail');
+      }
+    }
+  } else turned = Math.max(0, turned - SPEED * s);
+  show();
+  requestAnimationFrame(step);
+}
+function till(on) {
+  lock.hidden = !on;
+  open = on; held = false; mouse = null;
+  if (!on) return;
+  safe.hidden = true;
+  aim = turned = 0;
+  pick.className = 'pick';
+  last = performance.now();
+  show();
+  requestAnimationFrame(step);
+}
+addEventListener('mousemove', e => {
+  if (open && !held && mouse !== null) aim = Math.max(-HALF, Math.min(HALF, aim + (e.clientX - mouse) * HALF * 6 / innerHeight));
+  mouse = e.clientX;
+});
+
+/* ---- the safe's keypad: four digits, by mouse or by keyboard ---- */
+let digits = '';
+function type(key) {
+  if (key === '*') digits = '';
+  else if (key === '<') digits = digits.slice(0, -1);
+  else if (key !== '#') { if (digits.length < 4) digits += key; }
+  else if (digits.length === 4) { safe.hidden = true; tell('tryCombination', { combination: digits }); }
+  code.textContent = '\u2022'.repeat(digits.length);
+}
+for (const key of '123456789*0#') {
+  const b = document.createElement('button');
+  b.type = 'button'; b.tabIndex = -1; b.textContent = key;
+  if (key === '#') b.className = 'yes';
+  b.onmousedown = e => e.preventDefault();      // a button that keeps the focus would answer the space bar
+  b.onclick = () => type(key);
+  at('.keys').append(b);
+}
+
+addEventListener('keydown', e => {
+  if (open && TURN.includes(e.code)) held = true;
+  if (safe.hidden) return;
+  if (/^\d$/.test(e.key)) type(e.key);
+  else if (e.key === '*' || e.key === 'Delete') type('*');
+  else if (e.key === 'Backspace') type('<');
+  else if (e.key === '#' || e.key === 'Enter') { e.preventDefault(); type('#'); }
+});
+addEventListener('keyup', e => {                // Escape when it is let go: pressed, the game would open its own menu
+  if (TURN.includes(e.code)) held = false;
+  if (e.key !== 'Escape') return;
+  if (!safe.hidden) { safe.hidden = true; tell('padLockClose'); }
+  else if (open) { open = false; tell('exit'); }
+});
+addEventListener('blur', () => { held = false; });
+
+addEventListener('message', ({ data }) => {
+  if (data.action === 'ui') till(data.toggle);
+  else if (data.action === 'openKeypad') { till(false); type('*'); safe.hidden = false; }
+  else if (data.action === 'closeKeypad') { safe.hidden = true; if (data.error) tell('combinationFail'); }
+});
+</script>
+</body>
+</html>
