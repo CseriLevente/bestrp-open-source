@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-24; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_truckerjob/tree/305ab83c507e8c5fc91f7ecc6d95f6082418b422 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_truckerjob/tree/305ab83c507e8c5fc91f7ecc6d95f6082418b422 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local currentZones = {}
@@ -498,5 +498,5 @@ RegisterNetEvent('qbx_truckerjob:client:spawnVehicle', function(veh)
     local location, drop = lib.callback.await('qbx_truckerjob:server:getNewTask', false, true)
 
     if not location then return end
-    getNewLocation(location, drop)
+    stopCarryingBox() returningToStation = false if currentLocation.zoneCombo then currentLocation.zoneCombo:remove() end if DoesBlipExist(currentBlip) then RemoveBlip(currentBlip) end --[[bestrp:od26]] getNewLocation(location, drop)
 end)

@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
 return {
 	General = {
 		name = 'Shop',
@@ -8,8 +8,7 @@ return {
 			{ name = 'burger', price = 10 },
 			{ name = 'water', price = 10 },
 			{ name = 'sprunk' --[[bestrp:soda1]], price = 10 },
-		}, locations = {
-			vec3(25.7, -1347.3, 29.49),
+		    { name = 'bandage', price = 25 }, --[[bestrp:od44]] }, locations = { vec3(25.7, -1347.3, 29.49),
 			vec3(-3038.71, 585.9, 7.9),
 			vec3(-3241.47, 1001.14, 12.83),
 			vec3(1728.66, 6414.16, 35.03),
@@ -115,9 +114,9 @@ return {
 			{ name = 'ammo-rifle', price = 5, },
 			{ name = 'WEAPON_FLASHLIGHT', price = 200 },
 			{ name = 'WEAPON_NIGHTSTICK', price = 100 },
-			{ name = 'WEAPON_PISTOL', price = 500, metadata = { registered = true, serial = 'POL' }, license = 'weapon' },
-			{ name = 'ammo-shotgun', price = 10, grade = 4 }, { name = 'WEAPON_PUMPSHOTGUN', price = 2000, metadata = { registered = true, serial = 'POL' }, license = 'weapon', grade = 4 }, { name = 'WEAPON_CARBINERIFLE', price = 1000, metadata = { registered = true, serial = 'POL' }, license = 'weapon', grade = 3 },
-			{ name = 'WEAPON_STUNGUN', price = 500, metadata = { registered = true, serial = 'POL'} }
+			{ name = 'WEAPON_PISTOL', price = 500, metadata = { registered = true, serial = 'POL' } --[[bestrp:od5]] },
+			{ name = 'ammo-shotgun', price = 10, grade = 4 }, { name = 'WEAPON_PUMPSHOTGUN', price = 2000, metadata = { registered = true, serial = 'POL' } --[[bestrp:od5]], grade = 4 }, { name = 'WEAPON_CARBINERIFLE', price = 1000, metadata = { registered = true, serial = 'POL' } --[[bestrp:od5]], grade = 3 },
+			{ name = 'WEAPON_STUNGUN', price = 500, metadata = { registered = true, serial = 'POL'} }, { name = 'handcuffs', price = 0 } --[[bestrp:od6]]
 		}, locations = {
 			vec3(451.51, -979.44, 30.68)
 		}, targets = {

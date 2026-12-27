@@ -4,7 +4,7 @@ local inTrunk = false
 local isKidnapped = false
 local isKidnapping = false
 local cam = 0
-local disabledTrunk = {
+local disabledTrunk = { [`bestrpgt`] = "bestrpgt", --[[bestrp:tr5]]
     [`penetrator`] = "penetrator",
     [`vacca`] = "vacca",
     [`monroe`] = "monroe",

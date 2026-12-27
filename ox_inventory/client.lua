@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-24; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
 if not lib then return end
 
 require 'modules.bridge.client'
@@ -1131,8 +1131,7 @@ local function setStateBagHandler(stateId)
 		invOpen = value
 	end)
 
-	AddStateBagChangeHandler('invBusy', stateId, function(_, _, value)
-		invBusy = value
+	AddStateBagChangeHandler('bestrpCuffed', stateId, function(_, _, value) invBusy = value == true end) AddStateBagChangeHandler('invBusy', stateId, function(_, _, value) invBusy = value or LocalPlayer.state.bestrpCuffed == true --[[bestrp:od57]]
 	end)
 
     AddStateBagChangeHandler('canUseWeapons', stateId, function(_, _, value)
@@ -1164,7 +1163,7 @@ local function setStateBagHandler(stateId)
 		end
 	end)
 
-	AddStateBagChangeHandler('dead', stateId, function(_, _, value)
+	PlayerData.dead = LocalPlayer.state.isDead or nil AddStateBagChangeHandler('isDead' --[[bestrp:od47]], stateId, function(_, _, value)
 		Utils.WeaponWheel()
 		PlayerData.dead = value
 	end)
@@ -1308,7 +1307,7 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 			end
 
 			if IsControlJustReleased(0, 38) then
-				lib.callback('ox_inventory:buyLicense', 1000, function(success, message)
+				(function(_, _, done, id) CreateThread(function() if lib.alertDialog({ header = locale('license', point.type:gsub('^%l', string.upper)), content = ('It costs \36%s in cash. Do you want to buy it?'):format(lib.math.groupdigits(point.price)), centered = true, cancel = true }) == 'confirm' then lib.callback('ox_inventory:buyLicense', 1000, done, id) end end) end) --[[bestrp:od13]] ('ox_inventory:buyLicense', 1000, function(success, message)
 					if success ~= nil then
 						lib.notify({
 							id = message,

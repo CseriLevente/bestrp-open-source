@@ -5,7 +5,7 @@ Store robberies.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
 
@@ -21,6 +21,18 @@ Ours:
 
 ```
 if GetResourceState('ps-dispatch') == 'started' then exports['ps-dispatch']:StoreRobbery() else TriggerServerEvent('police:server:policeAlert', 'Store robbery in progress') end -- BESTRP K-D6
+```
+
+Changed on 2026-12-26, line 49. Original:
+
+```
+local leoCount = lib.callback.await('qbx_storerobbery:server:leoCount', false)
+```
+
+Ours:
+
+```
+do return true end --[[bestrp:od16]] local leoCount = lib.callback.await('qbx_storerobbery:server:leoCount', false)
 ```
 
 ### `config/shared.lua`

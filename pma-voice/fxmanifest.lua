@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-23; MIT, like the original. Original: https://github.com/AvarianKnight/pma-voice/tree/6c9d96ed7a02e30912f1a0ce92629bf9afbbca8c - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-25; MIT, like the original. Original: https://github.com/AvarianKnight/pma-voice/tree/6c9d96ed7a02e30912f1a0ce92629bf9afbbca8c - what was changed: README.md of this folder.
 game 'common'
 version '7.0.1'
 
@@ -29,8 +29,7 @@ server_scripts { "@ox_lib/init.lua", --[[bestrp:pv1]]
 	'server/**/*.js'
 }
 
-files {
-	'ui/*.ogg',
+files { --[[bestrp:snd3]]
 	'ui/css/*.css',
 	'ui/js/*.js',
 	'ui/index.html',

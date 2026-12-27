@@ -5,7 +5,7 @@ Emotes.
 - Made by: Scully and Dullpear, https://github.com/Scullyy/scully_emotemenu
 - Original: https://github.com/Scullyy/scully_emotemenu/tree/ed70967ad387efb7c30c6be009e5c54677ef2d0b
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
 
@@ -36,7 +36,7 @@ Ours:
 props[#props + 1] = { --[[bestrp:em6]] entity = object,
 ```
 
-Changed on 2026-12-25, line 17. Original:
+Changed on 2026-12-26, line 17. Original:
 
 ```
 ExitEmotes = lib.load('shared.data.emotes.exit_emotes')
@@ -45,7 +45,43 @@ ExitEmotes = lib.load('shared.data.emotes.exit_emotes')
 Ours:
 
 ```
-ExitEmotes = lib.load("shared.data.emotes.exit_emotes") --[[bestrp:em8]] do local has = {} local function there(e) for _, dict in ipairs(type(e.Dictionary) == "table" and e.Dictionary or { e.Dictionary }) do if not DoesAnimDictExist(dict) then return false end end for _, thing in ipairs(e.Options and e.Options.Props or {}) do if not IsModelInCdimage(joaat(thing.Name)) then return false end end return true end for round = 1, 2 do for _, menu in ipairs(Emotes) do local list = {} for _, e in ipairs(menu.options) do local with = e.Options and e.Options.Shared and e.Options.Shared.OtherEmote if round == 1 and there(e) or round == 2 and (not with or has[with]) then list[#list + 1] = e has[e.Command] = true end end menu.options = list end end end
+ExitEmotes = lib.load("shared.data.emotes.exit_emotes") --[[bestrp:em8]] do local has = {} local function there(e) if e.Command == "sstickupscared" or e.Command == "scbdog2" then return false end for _, dict in ipairs(type(e.Dictionary) == "table" and e.Dictionary or { e.Dictionary }) do if not DoesAnimDictExist(dict) then return false end end for _, thing in ipairs(e.Options and e.Options.Props or {}) do if not IsModelInCdimage(joaat(thing.Name)) then return false end end return true end for round = 1, 2 do for _, menu in ipairs(Emotes) do menu.name = ({ synchronized_emotes = "Emotes for two", synchronized_dance_emotes = "Dances for two" })[menu.type] or menu.name local list = {} for _, e in ipairs(menu.options) do if e.Command == "spback3" then e.Options.Shared.OtherEmote = "spback4" elseif e.Command == "spback4" then e.Options.Shared.OtherEmote = "spback3" end local with = e.Options and e.Options.Shared and e.Options.Shared.OtherEmote if round == 1 and there(e) or round == 2 and (not with or has[with]) then list[#list + 1] = e has[e.Command] = true end end menu.options = list end end end
+```
+
+Changed on 2026-12-26, line 292. Original:
+
+```
+DetachEntity(cache.ped, true, false)
+```
+
+Ours:
+
+```
+if PlayerState.inSynchronizedEmote then DetachEntity(cache.ped, true, false) end --[[bestrp:od60]]
+```
+
+Changed on 2026-12-26, line 1189. Original:
+
+```
+hitTimeout -= 100
+```
+
+Ours:
+
+```
+hitTimeout = hitTimeout - 100 if hitTimeout <= 0 then hittingPed = false end --[[bestrp:od61]]
+```
+
+Changed on 2026-12-26, line 328. Original:
+
+```
+Wait(exitEmote.Options.Duration)
+```
+
+Ours:
+
+```
+local bestrpNow = PlayerState.emoteCooldown Wait(exitEmote.Options.Duration) if PlayerState.emoteCooldown ~= bestrpNow then return end --[[bestrp:od63]]
 ```
 
 ### `client/modules/stance.lua`
@@ -90,6 +126,20 @@ Ours:
 
 ```
 --[[bestrp:em9]]
+```
+
+### `shared/data/config.lua`
+
+Changed on 2026-12-26, line 18. Original:
+
+```
+enableSynchronizedEmotes = GetConvar('scully_emotemenu:enableSynchronizedEmotes', 'false') == 'true',
+```
+
+Ours:
+
+```
+enableSynchronizedEmotes = GetConvar('scully_emotemenu:enableSynchronizedEmotes', 'true') == 'true', --[[bestrp:od59]]
 ```
 
 ### Taken out

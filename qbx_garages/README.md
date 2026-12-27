@@ -5,7 +5,7 @@ Garages.
 - Made by: QBCore, https://github.com/qbcore-fivem, and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-21
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
 
@@ -21,6 +21,18 @@ Ours:
 
 ```
 local bestrpFuel = GetVehicleFuelLevel(vehicle) SetVehicleFixed(vehicle) SetVehicleDeformationFixed(vehicle) SetVehicleFuelLevel(vehicle, bestrpFuel) --[[bestrp:nr18]] lib.callback.await('qbx_garages:server:parkVehicle',
+```
+
+Changed on 2026-12-26, line 194. Original:
+
+```
+table.sort(vehicleEntities, function(a, b)
+```
+
+Ours:
+
+```
+if #vehicleEntities == 0 then exports.qbx_core:Notify("Nothing to fetch here: your car still stands in the city. Phone > Garage shows where.", "inform", 8000) return end --[[bestrp:od35]] table.sort(vehicleEntities, function(a, b)
 ```
 
 ### `config/client.lua`

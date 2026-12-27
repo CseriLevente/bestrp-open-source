@@ -83,11 +83,11 @@
       "resultsLimit": 25
     },
     "match": {
-      "generateProfileNameFromUsers": true,
+      "generateProfileNameFromUsers": false,
       "allowEditableProfileName": true
     },
     "marketplace": {
-      "persistListings": false
+      "persistListings": true
     },
     "browser": {
       "homepageUrl": "https://docs.fivemanage.com"
@@ -97,7 +97,7 @@
       "enabled": true,
       "sentryEnabled": false
     },
-    "defaultContacts": [{ "display": "Mechanic service", "number": "5550000199" }, { "display": "Mechanic billing", "number": "5550000198" }, { "display": "Police", "number": "911" }, { "display": "Taxi service", "number": "5550000197" }, { "display": "Medics", "number": "912" }],
+    "defaultContacts": [{ "display": "Mechanic service", "number": "5550000199" }, { "display": "Mechanic billing", "number": "5550000198" }, { "display": "Police", "number": "911" }, { "display": "Taxi service", "number": "5550000197" }, { "display": "Medics", "number": "912" }, { "display": "City Hall", "number": "5550000195" }],
     "disabledApps": ["BROWSER", "CAMERA"],
     "apps": [],
     "voiceMessage": {

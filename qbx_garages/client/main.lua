@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-10-07; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7 - what was changed: README.md of this folder.
 local config = require 'config.client'
 if not config.enableClient then return end
 local VEHICLES = exports.qbx_core:GetVehiclesByName()
@@ -191,7 +191,7 @@ local function openGarageMenu(garageName, garageInfo, accessPoint)
         return
     end
 
-    table.sort(vehicleEntities, function(a, b)
+    if #vehicleEntities == 0 then exports.qbx_core:Notify("Nothing to fetch here: your car still stands in the city. Phone > Garage shows where.", "inform", 8000) return end --[[bestrp:od35]] table.sort(vehicleEntities, function(a, b)
         return a.modelName < b.modelName
     end)
 

@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-10-03; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local isUsingAdvanced
@@ -46,7 +46,7 @@ local function checkInteractStatus(register)
         return false
     end
 
-    local leoCount = lib.callback.await('qbx_storerobbery:server:leoCount', false)
+    do return true end --[[bestrp:od16]] local leoCount = lib.callback.await('qbx_storerobbery:server:leoCount', false)
     if leoCount >= sharedConfig.minimumCops then
         return true
     end

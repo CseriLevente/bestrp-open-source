@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-24; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_police/tree/7fa438fc175443692e87739a9140f0c6b770f98f - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_police/tree/7fa438fc175443692e87739a9140f0c6b770f98f - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local currentGarage = 0
@@ -142,7 +142,7 @@ end
 local function openImpoundMenu()
     local options = {}
     local result = lib.callback.await('police:GetImpoundedVehicles', false)
-    if not result then
+    if not result or not next(result) then return exports.qbx_core:Notify(locale('error.no_impound'), 'error') end if not result then --[[bestrp:od8]]
         exports.qbx_core:Notify(locale('error.no_impound'), 'error')
     else
         local vehicles = exports.qbx_core:GetVehiclesByName()
@@ -220,7 +220,7 @@ local function scanFingerprint()
     TriggerServerEvent('police:server:showFingerprint', GetPlayerServerId(playerId))
 end
 
-local function uiPrompt(promptType, id)
+local function DeleteVehicle(veh) --[[bestrp:od7]] if inImpound then return exports.qbx_core:Notify('To seize this car get out, stand beside it and type /impound. After /depot <price> the owner can buy it back at the impound lot of the city.', 'inform', 12000) end local plate = qbx.getVehiclePlate(veh) or '' if plate:find(sharedConfig.policePlatePrefix, 1, true) ~= 1 and plate:find('ZULU', 1, true) ~= 1 then return exports.qbx_core:Notify('Only cars and helicopters of the police go in here. Your own car belongs into a garage.', 'error', 8000) end return _G.DeleteVehicle(veh) end local function uiPrompt(promptType, id)
     if QBX.PlayerData.job.type ~= 'leo' then return end
     CreateThread(function()
         while inPrompt do

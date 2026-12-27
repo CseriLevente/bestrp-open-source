@@ -1,11 +1,11 @@
 # qbx_radialmenu
 
-The wheel menu. Clothing menu: from dpClothing by Dullpear.
+The wheel menu.
 
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_radialmenu/tree/828b3d5529c3923522ab102123265c56340c8c7a
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-27
 
 ## What we changed
 
@@ -81,11 +81,21 @@ Ours:
 bestrpOut(vehicle) --[[bestrp:tr3]]
 ```
 
+Changed on 2026-12-25, line 7. Original:
+
+```
+local disabledTrunk = {
+```
+
+Ours:
+
+```
+local disabledTrunk = { [`bestrpgt`] = "bestrpgt", --[[bestrp:tr5]]
+```
+
 ### `config/client.lua`
 
-A part of this file, the clothing menu, is from dpClothing by Dullpear (https://github.com/andristum/dpclothing), which names no licence. So the whole file is not here, only what we changed in it.
-
-Changed on 2026-10-22, line 371. Original:
+Changed on 2026-10-22, line 235. Original:
 
 ```
 {
@@ -102,7 +112,7 @@ Ours:
 --[[bestrp:tx1]]
 ```
 
-Changed on 2026-10-22, line 25. Original:
+Changed on 2026-12-27, line 26. Original:
 
 ```
 {
@@ -116,5 +126,104 @@ Changed on 2026-10-22, line 25. Original:
 Ours:
 
 ```
---[[bestrp:cs1]]
+--[[bestrp:cs1]] { id = 'crew', icon = 'people-group', label = 'Crew', event = 'bestrp_life:client:crewOpen' },
 ```
+
+Changed on 2026-12-25, line 2. Original:
+
+```
+local bags = {[40] = true, [41] = true, [44] = true, [45] = true}
+```
+
+Ours:
+
+```
+--[[bestrp:cl1]] local function piece(id, icon, label) return { id = id, icon = icon, label = label, event = 'bestrp_life:client:clothes', args = id } end
+```
+
+Changed on 2026-12-25, line 73. Original: not printed here. A clothing menu and its settings stood there, from dpClothing by Dullpear, https://github.com/andristum/dpclothing, which names no licence. They are not on our server any more; `bestrp_life`, a script of our own, does that now.
+
+Ours:
+
+```
+{   --[[bestrp:cl2]]
+            id = 'clothing',
+            icon = 'shirt',
+            label = 'Clothing',
+            items = {
+                piece('mask', 'masks-theater', 'Mask'), piece('hat', 'hat-cowboy-side', 'Hat'), piece('glasses', 'glasses', 'Glasses'),
+                piece('vest', 'vest', 'Vest'), piece('bag', 'bag-shopping', 'Bag'), piece('top', 'shirt', 'Top'), piece('gloves', 'mitten', 'Gloves'),
+                piece('pants', 'user', 'Pants'), piece('shoes', 'shoe-prints', 'Shoes'), piece('neck', 'user-tie', 'Neck'), piece('ear', 'ear-deaf', 'Ear Piece'),
+                piece('watch', 'stopwatch', 'Watch'), piece('bracelet', 'user', 'Bracelet'), piece('jacket', 'shirt', 'Open / Close Jacket'),
+                piece('visor', 'hat-cowboy-side', 'Visor'), piece('dress', 'user', 'Put All On'),
+            },
+        },
+    },
+
+    jobItems = {
+```
+
+Changed on 2026-12-25, line 472. Original: not printed here. A clothing menu and its settings stood there, from dpClothing by Dullpear, https://github.com/andristum/dpclothing, which names no licence. They are not on our server any more; `bestrp_life`, a script of our own, does that now.
+
+Ours:
+
+```
+--[[bestrp:cl3]]
+}
+```
+
+Changed on 2026-12-25, line 68. Original:
+
+```
+{
+                            id = 'takeHostage',
+                            icon = 'child',
+                            label = 'Take Hostage',
+                            event = 'police:client:TakeHostage',
+                        },
+```
+
+Ours:
+
+```
+--[[bestrp:fh4]]
+```
+
+Changed on 2026-12-26, line 95. Original:
+
+```
+{
+                id = 'resetHouse',
+                icon = 'key',
+                label = 'Reset House Lock',
+                event = 'qb-houses:client:ResetHouse',
+            },
+            {
+                id = 'revokeDriversLicense',
+                icon = 'id-card',
+                label = 'Revoke Drivers License',
+                event = 'police:client:SeizeDriverLicense',
+            },
+```
+
+Ours:
+
+```
+{ id = 'fine', icon = 'file-invoice-dollar', label = 'Fine', command = 'fine', args = '' }, { id = 'seizeCar', icon = 'warehouse', label = 'Seize Car', command = 'impound', args = '' }, --[[bestrp:od9]]
+```
+
+Changed on 2026-12-26, line 253. Original:
+
+```
+gangItems = {},
+```
+
+Ours:
+
+```
+gangItems = (function() local items = {} for _, gang in ipairs({ 'ballas', 'cartel', 'families', 'lostmc', 'triads', 'vagos' }) do items[gang] = { { id = 'gangMenu', icon = 'users', label = 'Gang Menu', event = 'bestrp:client:gangMenu' } } end return items end)(), --[[bestrp:od12]]
+```
+
+### Taken out
+
+These files of the original are not on our server: `client/clothing.lua`.

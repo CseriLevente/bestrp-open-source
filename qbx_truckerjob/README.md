@@ -5,7 +5,7 @@ The truck driver.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_truckerjob/tree/305ab83c507e8c5fc91f7ecc6d95f6082418b422
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-24
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
 
@@ -93,4 +93,16 @@ Ours:
 
 ```
 --[[bestrp:tb6]]
+```
+
+Changed on 2026-12-26, line 501. Original:
+
+```
+    getNewLocation(location, drop)
+```
+
+Ours:
+
+```
+    stopCarryingBox() returningToStation = false if currentLocation.zoneCombo then currentLocation.zoneCombo:remove() end if DoesBlipExist(currentBlip) then RemoveBlip(currentBlip) end --[[bestrp:od26]] getNewLocation(location, drop)
 ```

@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-11-01; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local bedObject
@@ -71,8 +71,7 @@ local function putPlayerInBed(hospitalName, bedIndex, isRevive, skipOpenCheck)
                 lib.playAnim(cache.ped, InBedDict, InBedAnim, 8.0, 1.0, -1, 1, 0, false, false, false)
                 CanLeaveBed = true
             end
-        else
-            CanLeaveBed = true
+        else if not skipOpenCheck then exports.qbx_core:Notify('The bed alone does not heal you. Text a medic (912), or use a bandage from a 24/7 store.', 'inform', 8000) end CanLeaveBed = true --[[bestrp:od54]]
         end
     end)
 end

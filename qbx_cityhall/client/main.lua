@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-11-02; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_cityhall/tree/9c1cd7aefdc65c844b3b97199398f0e73bdbc644 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_cityhall/tree/9c1cd7aefdc65c844b3b97199398f0e73bdbc644 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local inRangeCityhall = false
@@ -69,7 +69,7 @@ local function openIdentificationMenu(closestCityhall)
                 lib.showTextUI(locale('info.open_cityhall'))
             end
         end,
-        options = --[[bestrp:d4z]] #identityOptions > 0 and identityOptions or { { title = "No documents available", description = "Nothing can be issued to this character here.", icon = "circle-info", readOnly = true } }
+        options = --[[bestrp:d4z]] #identityOptions > 0 and identityOptions or { { title = "Nothing to collect here", description = "Your ID card and your driver licence are in your phone, in the app ID.", icon = "circle-info", readOnly = true } }
     })
     lib.showContext('cityhall_identity_menu')
 end
@@ -80,7 +80,7 @@ local function openEmploymentMenu()
         jobOptions[#jobOptions + 1] = {
             title = label,
             onSelect = function()
-                lib.callback.await('qbx_cityhall:server:applyJob', false, job)
+                local now = QBX.PlayerData.job if not now or now.name == 'unemployed' or (sharedConfig.employment.jobs[now.name] and now.grade.level == 0) or lib.alertDialog({ header = 'Leave your job?', content = ('You are %s at %s. This ends it, and only the people there can take you back.'):format(now.grade.name, now.label), centered = true, cancel = true }) == 'confirm' then lib.callback.await('qbx_cityhall:server:applyJob', false, job) end --[[bestrp:od4]]
                 if not config.useTarget and inRangeCityhall then
                     lib.showTextUI(locale('info.open_cityhall'))
                 end

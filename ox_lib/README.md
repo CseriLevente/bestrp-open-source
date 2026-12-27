@@ -6,7 +6,7 @@ Menus, notices and helpers that most scripts use. The copy helper in its page: f
 - Original: https://github.com/overextended/ox/tree/v3.39.0
 - Licence: GNU Lesser General Public License v3.0 (`LICENSE` in this folder), together with the GPL (`../LICENSES/GPL-3.0.txt`)
 - Notices of the makers: `NOTICE.md`
-- Changed by BestRP, last on 2026-12-23
+- Changed by BestRP, last on 2026-12-27
 - Finished pages: `web/build/assets/index-D3YRIttc.js`, `web/build/index.html`. Their source code is at the address above, and a copy of it in `../sources/ox-3.39.0.tar.gz`; we changed the finished files, as shown below.
 
 ## What we changed
@@ -67,7 +67,7 @@ Ours:
 
 ### `web/build/index.html`
 
-Changed on 2026-12-23, line 11. Original:
+Changed on 2026-12-27, line 11. Original:
 
 ```
 </head>
@@ -76,5 +76,5 @@ Changed on 2026-12-23, line 11. Original:
 Ours:
 
 ```
-<script>addEventListener("message",function(e){window.bestrpLook&&bestrpLook(e)})</script><script src="https://cfx-nui-bestrp_ui/web/ox_lib.js" onerror="var l=this;setTimeout(function(){document.head.append(Object.assign(document.createElement('script'),{src:l.src,onerror:l.onerror}))},3000)"></script><link rel="stylesheet" href="https://cfx-nui-bestrp_ui/web/ox_lib.css" onerror="var l=this;setTimeout(function(){l.replaceWith(l.cloneNode())},3000)"></head>
+<style id="bestrpWait">body{opacity:0}</style><script>addEventListener("message",function(e){window.bestrpLook?bestrpLook(e):e.data&&e.data.action=="showContext"&&(window.bestrpMenu=e.data.data)});function bestrpShow(){window.bestrpWait&&bestrpWait.remove()}setTimeout(bestrpShow,20000)</script><script src="https://cfx-nui-bestrp_ui/web/ox_lib.js" onerror="var l=this;setTimeout(function(){document.head.append(Object.assign(document.createElement('script'),{src:l.src,onerror:l.onerror}))},400)"></script><link rel="stylesheet" href="https://cfx-nui-bestrp_ui/web/ox_lib.css" onload="bestrpShow()" onerror="var l=this;setTimeout(function(){l.replaceWith(l.cloneNode())},400)"></head>
 ```

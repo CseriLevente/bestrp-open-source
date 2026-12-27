@@ -5,9 +5,25 @@ The mechanics.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_mechanicjob/tree/df4f23fcd0716a4e5e35c7ee6b39f48e93f232f9
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-10-04
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
+
+### `client/main.lua`
+
+Changed on 2026-12-26, line 184. Original:
+
+```
+if veh then
+                        DeleteVehicle(veh)
+                        lib.hideTextUI()
+```
+
+Ours:
+
+```
+if cache.vehicle then --[[bestrp:od22]] if Entity(cache.vehicle).state['bestrp:workCar'] then DeleteVehicle(cache.vehicle) lib.hideTextUI() else exports.qbx_core:Notify('Only the work cars of the workshop go away here. Any other car belongs in a garage.', 'error') end
+```
 
 ### `config/shared.lua`
 

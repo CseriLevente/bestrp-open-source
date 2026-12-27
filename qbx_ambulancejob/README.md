@@ -5,13 +5,13 @@ The medics. Injuries and beds: from mythic_hospital by Alzar (GPL-3.0).
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-27
 
 ## What we changed
 
 ### `client/hospital.lua`
 
-Changed on 2026-10-22, line 285. Original:
+Changed on 2026-10-22, line 284. Original:
 
 ```
 if IsInHospitalBed and CanLeaveBed then
@@ -71,6 +71,19 @@ Ours:
 local bestrpTreated = lib.callback.await('qbx_ambulancejob:server:completeTreatment') CanLeaveBed = true --[[bestrp:rb3]] if bestrpTreated then
 ```
 
+Changed on 2026-12-26, line 74. Original:
+
+```
+else
+            CanLeaveBed = true
+```
+
+Ours:
+
+```
+else if not skipOpenCheck then exports.qbx_core:Notify('The bed alone does not heal you. Text a medic (912), or use a bandage from a 24/7 store.', 'inform', 8000) end CanLeaveBed = true --[[bestrp:od54]]
+```
+
 ### `client/job.lua`
 
 Changed on 2026-10-23, line 446. Original:
@@ -95,6 +108,18 @@ Ours:
 
 ```
 OnKeyPress(function() BestRP_DutyWait = { was = QBX.PlayerData.job.onduty, at = GetGameTimer() } toggleDuty() end) local dutyNow = QBX.PlayerData.job.onduty local openDuty, shownDuty = lib.isTextUIOpen() local isDutyText = shownDuty == locale('text.onduty_button') or shownDuty == locale('text.offduty_button') local wantDuty = dutyNow and locale('text.offduty_button') or locale('text.onduty_button') if BestRP_DutyWait and (dutyNow ~= BestRP_DutyWait.was or GetGameTimer() - BestRP_DutyWait.at > 5000) then BestRP_DutyWait = nil if not openDuty or isDutyText then lib.showTextUI(wantDuty) end elseif not BestRP_DutyWait and isDutyText and shownDuty ~= wantDuty then lib.showTextUI(wantDuty) end --[[bestrp:fe12e]]
+```
+
+Changed on 2026-12-26, line 272. Original:
+
+```
+DeleteEntity(cache.vehicle)
+```
+
+Ours:
+
+```
+local plate = qbx.getVehiclePlate(cache.vehicle) or '' if plate:sub(1, 4) == locale('info.amb_plate') or plate:sub(1, 4) == locale('info.heli_plate') then DeleteEntity(cache.vehicle) else exports.qbx_core:Notify('Only the ambulances and the helicopter go away here. Any other car belongs in a garage.', 'error') end --[[bestrp:od21]]
 ```
 
 ### `client/laststand.lua`
@@ -149,6 +174,38 @@ Ours:
 
 ```
 if false then --[[bestrp:fe13b]] -- BestRP: no hold-E / respawn text while dead (was: if not IsInHospitalBed then)
+```
+
+### `client/wounding.lua`
+
+Changed on 2026-12-26, line 60. Original:
+
+```
+if math.random(1, 100) < 50 then
+            exports.qbx_medical:RemoveBleed(1)
+        end
+        if math.random(1, 100) < 7 then
+            exports.qbx_medical:ResetMinorInjuries()
+        end
+```
+
+Ours:
+
+```
+local bled = LocalPlayer.state['qbx_medical:bleedLevel'] or 0 exports.qbx_medical:RemoveBleed(1) if bled > 0 and (LocalPlayer.state['qbx_medical:bleedLevel'] or 0) == 0 then lib.notify({ id = 'bleeding', type = 'success', description = 'The bleeding has stopped.' }) end if exports.qbx_medical:EaseInjuries() then exports.qbx_core:Notify('Nothing hurts any more.', 'success') end --[[bestrp:od46]]
+```
+
+Changed on 2026-12-26, line 41. Original:
+
+```
+lib.callback.register('hospital:client:UseBandage', function()
+    if lib.progressCircle({
+```
+
+Ours:
+
+```
+lib.callback.register('hospital:client:UseBandage', function() --[[bestrp:od49]] if IsPedSwimming(cache.ped) then exports.qbx_core:Notify('Get out of the water first.', 'error') return false end if lib.progressCircle({ allowRagdoll = true,
 ```
 
 ### `config/shared.lua`
@@ -206,4 +263,20 @@ Changed on 2026-12-25. Lines with `-` are the original's, lines with `+` ours.
      },
  }
 +
+```
+
+### `locales/en.json`
+
+This kind of file has no room for a note, so it stands here: changed by BestRP, last on 2026-12-27; GPL-3.0, like the original.
+
+Changed on 2026-12-27, line 73. Original:
+
+```
+To lay in bed
+```
+
+Ours:
+
+```
+Lie down
 ```

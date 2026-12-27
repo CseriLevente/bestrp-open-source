@@ -1,0 +1,33 @@
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Scullyy/scully_emotemenu/tree/ed70967ad387efb7c30c6be009e5c54677ef2d0b - what was changed: README.md of this folder.
+return {
+    menuPosition = GetConvar('scully_emotemenu:menuPosition', 'top-right'),
+    menuCommands = json.decode(GetConvar('scully_emotemenu:menuCommands', '["em", "emotemenu"]')),
+    menuKeybind = GetConvar('scully_emotemenu:menuKeybind', 'F5'),
+    enableRadialMenu = GetConvar('scully_emotemenu:enableRadialMenu', 'true') == 'true',
+    enableEmotePreview = GetConvar('scully_emotemenu:enableEmotePreview', 'true') == 'true',
+    enableEmoteBinds = GetConvar('scully_emotemenu:enableEmoteBinds', 'true') == 'true',
+    emoteCommands = json.decode(GetConvar('scully_emotemenu:emoteCommands', '["e", "emote", "eplay"]')),
+    emoteCancelKey = GetConvar('scully_emotemenu:emoteCancelKey', 'X'),
+    walkCommands = json.decode(GetConvar('scully_emotemenu:walkCommands', '["w", "walk"]')),
+    expressionCommands = json.decode(GetConvar('scully_emotemenu:expressionCommands', '["f", "face"]')),
+    preventWalkStyleAbuse = GetConvar('scully_emotemenu:preventWalkStyleAbuse', 'true') == 'true',
+    enableNSFWEmotes = GetConvar('scully_emotemenu:enableNSFWEmotes', 'false'),
+    enableGangEmotes = GetConvar('scully_emotemenu:enableGangEmotes', 'false') == 'true',
+    enableSocialMovementEmotes = GetConvar('scully_emotemenu:enableSocialMovementEmotes', 'false') == 'true',
+    enableConsumableEmotes = GetConvar('scully_emotemenu:enableConsumableEmotes', 'false') == 'true',
+    enableSynchronizedEmotes = GetConvar('scully_emotemenu:enableSynchronizedEmotes', 'true') == 'true', --[[bestrp:od59]]
+    enableAnimalEmotes = GetConvar('scully_emotemenu:enableAnimalEmotes', 'false') == 'true',
+    enableWeaponBlock = GetConvar('scully_emotemenu:enableWeaponBlock', 'false') == 'true',
+    enableAimShootBlock = GetConvar('scully_emotemenu:enableAimShootBlock', 'true') == 'true',
+    enableEmotesInVehicles = GetConvar('scully_emotemenu:enableEmotesInVehicles', 'true') == 'true',
+    emoteCooldown = tonumber(GetConvar('scully_emotemenu:emoteCooldown', 500)),
+    enableEmotePlacement = GetConvar('scully_emotemenu:enableEmotePlacement', 'true') == 'true',
+    enableAutoPtfx = GetConvar('scully_emotemenu:enableAutoPtfx', 'true') == 'true',
+    ptfxKey = GetConvar('scully_emotemenu:ptfxKey', 'G'),
+    handsUpKey = GetConvar('scully_emotemenu:handsUpKey', 'H'),
+    handsUpIsToggle = GetConvar('scully_emotemenu:handsUpIsToggle', 'false') == 'true',
+    stanceKey = GetConvar('scully_emotemenu:stanceKey', 'LCONTROL'),
+    useCrouchOnly = GetConvar('scully_emotemenu:useCrouchOnly', 'false') == 'true',
+    pointKey = GetConvar('scully_emotemenu:pointKey', 'B'),
+    ragdollKey = GetConvar('scully_emotemenu:ragdollKey', 'U')
+}

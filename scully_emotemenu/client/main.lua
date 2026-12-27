@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/Scullyy/scully_emotemenu/tree/ed70967ad387efb7c30c6be009e5c54677ef2d0b - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Scullyy/scully_emotemenu/tree/ed70967ad387efb7c30c6be009e5c54677ef2d0b - what was changed: README.md of this folder.
 KVP = require 'client.modules.kvp'
 Utils = require 'shared.modules.utils'
 Config = lib.load('shared.data.config')
@@ -14,7 +14,7 @@ Emotes = {
     lib.load('shared.data.emotes.synchronized_dance_emotes'),
     lib.load('shared.data.emotes.animal_emotes')
 }
-ExitEmotes = lib.load("shared.data.emotes.exit_emotes") --[[bestrp:em8]] do local has = {} local function there(e) for _, dict in ipairs(type(e.Dictionary) == "table" and e.Dictionary or { e.Dictionary }) do if not DoesAnimDictExist(dict) then return false end end for _, thing in ipairs(e.Options and e.Options.Props or {}) do if not IsModelInCdimage(joaat(thing.Name)) then return false end end return true end for round = 1, 2 do for _, menu in ipairs(Emotes) do local list = {} for _, e in ipairs(menu.options) do local with = e.Options and e.Options.Shared and e.Options.Shared.OtherEmote if round == 1 and there(e) or round == 2 and (not with or has[with]) then list[#list + 1] = e has[e.Command] = true end end menu.options = list end end end
+ExitEmotes = lib.load("shared.data.emotes.exit_emotes") --[[bestrp:em8]] do local has = {} local function there(e) if e.Command == "sstickupscared" or e.Command == "scbdog2" then return false end for _, dict in ipairs(type(e.Dictionary) == "table" and e.Dictionary or { e.Dictionary }) do if not DoesAnimDictExist(dict) then return false end end for _, thing in ipairs(e.Options and e.Options.Props or {}) do if not IsModelInCdimage(joaat(thing.Name)) then return false end end return true end for round = 1, 2 do for _, menu in ipairs(Emotes) do menu.name = ({ synchronized_emotes = "Emotes for two", synchronized_dance_emotes = "Dances for two" })[menu.type] or menu.name local list = {} for _, e in ipairs(menu.options) do if e.Command == "spback3" then e.Options.Shared.OtherEmote = "spback4" elseif e.Command == "spback4" then e.Options.Shared.OtherEmote = "spback3" end local with = e.Options and e.Options.Shared and e.Options.Shared.OtherEmote if round == 1 and there(e) or round == 2 and (not with or has[with]) then list[#list + 1] = e has[e.Command] = true end end menu.options = list end end end
 
 EmoteBinds = KVP.getTable('keybinds')
 PlayerState = LocalPlayer.state
@@ -289,7 +289,7 @@ function CancelEmote(skipReset)
 
         if isScenario then SetPedShouldPlayImmediateScenarioExit(cache.ped) end
 
-        DetachEntity(cache.ped, true, false)
+        if PlayerState.inSynchronizedEmote then DetachEntity(cache.ped, true, false) end --[[bestrp:od60]]
         PlayerState:set('isInEmote', false, true)
         PlayerState:set('emoteProps', nil, true)
         PlayerState:set('emotePtfx', false, true)
@@ -325,7 +325,7 @@ function CancelEmote(skipReset)
                 PlayEmote(exitEmote)
 
                 if exitEmote?.Options?.Duration then
-                    Wait(exitEmote.Options.Duration)
+                    local bestrpNow = PlayerState.emoteCooldown Wait(exitEmote.Options.Duration) if PlayerState.emoteCooldown ~= bestrpNow then return end --[[bestrp:od63]]
     
                     goto cancelEmote
                 end
@@ -1186,7 +1186,7 @@ AddEventHandler('CEventPlayerCollisionWithPed', function()
     while hitTimeout > 0 do
         Wait(100)
 
-        hitTimeout -= 100
+        hitTimeout = hitTimeout - 100 if hitTimeout <= 0 then hittingPed = false end --[[bestrp:od61]]
     end
 
     Wait(100)

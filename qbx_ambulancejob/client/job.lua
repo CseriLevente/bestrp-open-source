@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-10-23; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local WEAPONS = exports.qbx_core:GetWeapons()
@@ -269,7 +269,7 @@ local function createGarage(vehicles, coords)
         inside = function()
             if QBX.PlayerData.job.type == 'ems' and QBX.PlayerData.job.onduty and IsControlJustPressed(0, 38) then
                 if cache.vehicle then
-                    DeleteEntity(cache.vehicle)
+                    local plate = qbx.getVehiclePlate(cache.vehicle) or '' if plate:sub(1, 4) == locale('info.amb_plate') or plate:sub(1, 4) == locale('info.heli_plate') then DeleteEntity(cache.vehicle) else exports.qbx_core:Notify('Only the ambulances and the helicopter go away here. Any other car belongs in a garage.', 'error') end --[[bestrp:od21]]
             else
                 showGarageMenu(vehicles, coords)
                 end

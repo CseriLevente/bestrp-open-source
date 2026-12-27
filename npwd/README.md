@@ -1,13 +1,13 @@
 # npwd
 
-The base of the phone.
+The base of the phone. The phone's screen is ours. The maker's own screen with its frames, icons and backgrounds is not on our server.
 
-- Made by: Project Error (itschip, erik-sn, TasoOneAsia, kidz, RockySouthpaw, SamShanks, c-wide and mojito), https://github.com/project-error/npwd (Copyright (C) 2021 Project Error); frames and icons by DayIsKuan; a small function by d0p3t (Remco Troost)
+- Made by: Project Error (itschip, erik-sn, TasoOneAsia, kidz, RockySouthpaw, SamShanks, c-wide and mojito), https://github.com/project-error/npwd (Copyright (C) 2021 Project Error); a small function by d0p3t (Remco Troost)
 - Original: https://github.com/project-error/npwd/tree/3.16.0
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder); the full text: `../LICENSES/GPL-3.0.txt`
-- Changed by BestRP, last on 2026-12-23
-- Finished pages: `dist/game/client/client.js`, `dist/html/index.html`. Their source code is at the address above, and a copy of it in `../sources/npwd-3.16.0.tar.gz`; we changed the finished files, as shown below.
-- `dist/html/index.html` only opens the page of `bestrp_phone`, a script of our own that is no part of npwd.
+- Changed by BestRP, last on 2026-12-27
+- Finished page: `dist/game/client/client.js`. Its source code is at the address above, and a copy of it in `../sources/npwd-3.16.0.tar.gz`; we changed the finished file, as shown below.
+- `dist/html/index.html` is written by us and takes the place of the maker's page. It only opens the page of `bestrp_phone`, a script of our own that is no part of npwd.
 
 ## What we changed
 
@@ -15,9 +15,9 @@ The base of the phone.
 
 The original of this file: https://github.com/Qbox-project/qbx_npwd/tree/c0e54a8560b26256b55e010b6ea71dcf003192c7 (`config.json`).
 
-This kind of file has no room for a note, so it stands here: changed by BestRP, last on 2026-12-23; GPL-3.0, like the original.
+This kind of file has no room for a note, so it stands here: changed by BestRP, last on 2026-12-27; GPL-3.0, like the original.
 
-Changed on 2026-12-23. Lines with `-` are the original's, lines with `+` ours.
+Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 
 ```diff
 --- original
@@ -29,6 +29,18 @@ Changed on 2026-12-23. Lines with `-` are the original's, lines with `+` ours.
 +      "enabled": false,
        "exportResource": "qbx_npwd",
        "exportFunction": "HasPhone"
+@@ -84,9 +84,9 @@
+     },
+     "match": {
+-      "generateProfileNameFromUsers": true,
++      "generateProfileNameFromUsers": false,
+       "allowEditableProfileName": true
+     },
+     "marketplace": {
+-      "persistListings": false
++      "persistListings": true
+     },
+     "browser": {
 @@ -96,11 +96,11 @@
        "level": "error",
        "enabled": true,
@@ -38,7 +50,7 @@ Changed on 2026-12-23. Lines with `-` are the original's, lines with `+` ours.
 -    "defaultContacts": [],
 -    "disabledApps": ["BROWSER"],
 -    "apps": ["npwd_qbx_mail", "npwd_qbx_garages"],
-+    "defaultContacts": [{ "display": "Mechanic service", "number": "5550000199" }, { "display": "Mechanic billing", "number": "5550000198" }, { "display": "Police", "number": "911" }, { "display": "Taxi service", "number": "5550000197" }, { "display": "Medics", "number": "912" }],
++    "defaultContacts": [{ "display": "Mechanic service", "number": "5550000199" }, { "display": "Mechanic billing", "number": "5550000198" }, { "display": "Police", "number": "911" }, { "display": "Taxi service", "number": "5550000197" }, { "display": "Medics", "number": "912" }, { "display": "City Hall", "number": "5550000195" }],
 +    "disabledApps": ["BROWSER", "CAMERA"],
 +    "apps": [],
      "voiceMessage": {
@@ -144,3 +156,21 @@ Changed on 2026-12-22. Lines with `-` are the original's, lines with `+` ours.
 +</script></body></html>
  
 ```
+
+### `fxmanifest.lua`
+
+Changed on 2026-12-25, line 23. Original:
+
+```
+"dist/html/**/*",
+```
+
+Ours:
+
+```
+--[[bestrp:np1]]
+```
+
+### Taken out
+
+These files of the original are not on our server: 91 files, all under `dist/`.

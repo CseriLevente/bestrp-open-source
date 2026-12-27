@@ -31,7 +31,7 @@ files {
     'html/vue.min.js',
     'html/jquery.js',
     'html/script.js',
-    'html/fingerprint.png',
+    --[[bestrp:pic2]]
     'html/main.css',
     'config/client.lua',
     'config/shared.lua',

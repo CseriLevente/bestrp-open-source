@@ -9,6 +9,80 @@ The framework. With pieces of ox_target and ox_core (MIT, `../LICENSES/MIT-ox_ta
 
 ## What we changed
 
+### `client/character.lua`
+
+Changed on 2026-12-25, line 259. Original:
+
+```
+return str:gsub("(%w)([%w']*)", function(first, rest)
+```
+
+Ours:
+
+```
+do return str end --[[bestrp:nc1]] return str:gsub("(%w)([%w']*)", function(first, rest)
+```
+
+Changed on 2026-12-25, line 329. Original:
+
+```
+if GetResourceState('qbx_spawn') == 'missing' then
+```
+
+Ours:
+
+```
+if not newData then DoScreenFadeIn(500) Notify('That did not work. Check the names and try again.', 'error', 10000) goto noMatch end --[[bestrp:nc2]] if GetResourceState('qbx_spawn') == 'missing' then
+```
+
+Changed on 2026-12-25, line 464. Original:
+
+```
+title = locale('info.multichar_title'),
+```
+
+Ours:
+
+```
+title = 'Your character', --[[bestrp:nc3]]
+```
+
+Changed on 2026-12-25, line 297. Original:
+
+```
+spawnAt(QBX.PlayerData.position)
+```
+
+Ours:
+
+```
+local at = QBX.PlayerData.position for _, room in ipairs(config.characters.locations) do local p = room.pedCoords if math.abs(at.x - p.x) + math.abs(at.y - p.y) + math.abs(at.z - p.z) < 15.0 then at = defaultSpawn end end spawnAt(at) --[[bestrp:nc7]]
+```
+
+Changed on 2026-12-25, line 3. Original:
+
+```
+local defaultSpawn = require 'config.shared'.defaultSpawn
+```
+
+Ours:
+
+```
+local defaultSpawn = require 'config.shared'.defaultSpawn do local n = (cache.serverId or 0) % 12 defaultSpawn = vec4(defaultSpawn.x - 2.1 + n % 3 * 1.4, defaultSpawn.y - 2.1 + n // 3 * 1.4, defaultSpawn.z, defaultSpawn.w) end --[[bestrp:nc8]]
+```
+
+Changed on 2026-12-25, line 442. Original:
+
+```
+content = locale('info.confirm_delete'),
+```
+
+Ours:
+
+```
+content = 'Everything this character owns is gone for good, and the next one starts without any money. Are you sure?', --[[bestrp:fh6]]
+```
+
 ### `client/events.lua`
 
 Changed on 2026-12-23, line 190. Original:
@@ -34,6 +108,20 @@ Ours:
 
 ```
 qbx.drawText3d({text = value, coords = GetEntityCoords(playerPed), --[[bestrp:look5]] entity = playerPed, up = 1.25, plain = true})
+```
+
+### `config/client.lua`
+
+Changed on 2026-12-25, line 56. Original:
+
+```
+enabled = true, -- This will enable or disable the built in discord rich presence.
+```
+
+Ours:
+
+```
+enabled = false, --[[bestrp:dc1]]
 ```
 
 ### `config/shared.lua`
@@ -69,6 +157,30 @@ Ours:
 
 ```
         --[[bestrp:nr48s]]
+```
+
+Changed on 2026-12-25, line 4. Original:
+
+```
+defaultSpawn = vec4(-540.58, -212.02, 37.65, 208.88),
+```
+
+Ours:
+
+```
+defaultSpawn = vec4(-240.6, -981.2, 29.29, 184.0), --[[bestrp:nc4]]
+```
+
+Changed on 2026-12-25, line 3. Original:
+
+```
+serverName = 'Server',
+```
+
+Ours:
+
+```
+serverName = 'BestRP', --[[bestrp:nc5]]
 ```
 
 ### `modules/lib.lua`
@@ -127,5 +239,5 @@ require 'shared.vehicles'
 Ours:
 
 ```
-require 'shared.vehicles' --[[bestrp:gb1]] if (IsDuplicityVersion() and tonumber(GetConvar('sv_enforceGameBuild', '')) or not IsDuplicityVersion() and GetGameBuildNumber() or 0) < 3889 then for m in ('banshee3 cargobob5 chavosv6 cheetah3 coquette6 driftchavosv6 driftcheburek driftdominator10 driftfuto2 driftgauntlet4 drifthardy driftjester3 driftl352 duster2 everon3 firebolt flatbed2 freightcar3 hardy jester5 l352 maverick2 minimus polcaracara polcoquette4 polfaction2 policeb2 polterminus rapidgt4 sentinel5 stockade4 suzume tampa4 titan2 uranus woodlander youga5'):gmatch('%S+') do qbShared.Vehicles[m] = nil end else for r in ('astrale,Pfister,Astrale,81900,sportsclassics|cartuccia,Grotti,Cartuccia GT,87900,sports|estride,Ocelot,E-Stride,47500,suvs|fmj2,Vapid,FMJ MK V,89900,super|gt750,Grotti,GT750,82400,sportsclassics|horus,Pegassi,Horus,90400,super|itali2,Grotti,Itali Classic,81200,sportsclassics|keitora,Shitzu,Keitora,21900,vans|laufer,Benefactor,L\195\164ufer,65900,vans|lrcgt,Benefactor,LRC GT,88600,super|luiva,Progen,Luiva,91500,super|merula,Albany,Merula,79800,sedans|sentinel6,\195\156bermacht,Sentinel XS4,78900,sedans|velenogt,Grotti,Veleno GT,92000,super|warden,Gallivanter,Warden,78400,suvs|xtreme,Pfister,X-treme,84500,super|driftcoquette,Invetero,Coquette (Drift),83674,sports|driftdominator8,Vapid,Dominator GTT (Drift),76296,muscle|driftdominator9,Vapid,Dominator GT (Drift),82702,muscle|driftelegy,Annis,Elegy Retro Custom (Drift),78735,sports|driftkeitora,Shitzu,Keitora (Drift),24900,vans|driftrt3000,Dinka,RT3000 (Drift),80216,sports|driftsentinel2,\195\156bermacht,Sentinel XS (Drift),75585,coupes'):gmatch('[^|]+') do local m, b, n, p, c = r:match('^([^,]+),([^,]+),([^,]+),(%d+),(%w+)') qbShared.Vehicles[m] = qbShared.Vehicles[m] or { name = n, brand = b, model = m, price = tonumber(p), category = c, type = 'automobile', hash = joaat(m) } end end for _, v in pairs(qbShared.Vehicles) do local b, n = v.brand or '', v.name or '' if b ~= '' and n:sub(1, #b + 1) == b .. ' ' then v.name = n:sub(#b + 2) end end --[[bestrp:oa1]] qbShared.Vehicles.bestrpgt = { name = 'GT', brand = 'BestRP', model = 'bestrpgt', price = 0, category = 'oneofone', type = 'automobile', hash = joaat('bestrpgt'), class = 6 }
+require 'shared.vehicles' --[[bestrp:gb1]] if (IsDuplicityVersion() and tonumber(GetConvar('sv_enforceGameBuild', '')) or not IsDuplicityVersion() and GetGameBuildNumber() or 0) < 3889 then for m in ('banshee3 cargobob5 chavosv6 cheetah3 coquette6 driftchavosv6 driftcheburek driftdominator10 driftfuto2 driftgauntlet4 drifthardy driftjester3 driftl352 duster2 everon3 firebolt flatbed2 freightcar3 hardy jester5 l352 maverick2 minimus polcaracara polcoquette4 polfaction2 policeb2 polterminus rapidgt4 sentinel5 stockade4 suzume tampa4 titan2 uranus woodlander youga5'):gmatch('%S+') do qbShared.Vehicles[m] = nil end else for r in ('astrale,Pfister,Astrale,81900,sportsclassics|cartuccia,Grotti,Cartuccia GT,87900,sports|estride,Ocelot,E-Stride,47500,suvs|fmj2,Vapid,FMJ MK V,89900,super|gt750,Grotti,GT750,82400,sportsclassics|horus,Pegassi,Horus,90400,super|itali2,Grotti,Itali Classic,81200,sportsclassics|keitora,Shitzu,Keitora,21900,vans|laufer,Benefactor,L\195\164ufer,65900,vans|lrcgt,Benefactor,LRC GT,88600,super|luiva,Progen,Luiva,91500,super|merula,Albany,Merula,79800,sedans|sentinel6,\195\156bermacht,Sentinel XS4,78900,sedans|velenogt,Grotti,Veleno GT,92000,super|warden,Gallivanter,Warden,78400,suvs|xtreme,Pfister,X-treme,84500,super|driftcoquette,Invetero,Coquette (Drift),83674,sports|driftdominator8,Vapid,Dominator GTT (Drift),76296,muscle|driftdominator9,Vapid,Dominator GT (Drift),82702,muscle|driftelegy,Annis,Elegy Retro Custom (Drift),78735,sports|driftkeitora,Shitzu,Keitora (Drift),24900,vans|driftrt3000,Dinka,RT3000 (Drift),80216,sports|driftsentinel2,\195\156bermacht,Sentinel XS (Drift),75585,coupes'):gmatch('[^|]+') do local m, b, n, p, c = r:match('^([^,]+),([^,]+),([^,]+),(%d+),(%w+)') qbShared.Vehicles[m] = qbShared.Vehicles[m] or { name = n, brand = b, model = m, price = tonumber(p), category = c, type = 'automobile', hash = joaat(m) } end end for _, v in pairs(qbShared.Vehicles) do if v.model == 'maverick2' then v.type = 'heli' end local b, n = v.brand or '', v.name or '' if b ~= '' and n:sub(1, #b + 1) == b .. ' ' then v.name = n:sub(#b + 2) end end --[[bestrp:oa1]] qbShared.Vehicles.bestrpgt = { name = 'GT', brand = 'BestRP', model = 'bestrpgt', price = 0, category = 'oneofone', type = 'automobile', hash = joaat('bestrpgt'), class = 6 }
 ```

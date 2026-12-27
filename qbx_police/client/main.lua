@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-11-01; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_police/tree/7fa438fc175443692e87739a9140f0c6b770f98f - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_police/tree/7fa438fc175443692e87739a9140f0c6b770f98f - what was changed: README.md of this folder.
 local config = require 'config.shared'
 IsEscorted = false
 local dutyBlips = {}
@@ -81,7 +81,7 @@ RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     removeBlips()
 end)
 
-RegisterNetEvent('QBCore:Client:OnJobUpdate', function(job)
+RegisterNetEvent('QBCore:Client:SetDuty', function(on) if not on then removeBlips() end end) --[[bestrp:od43]] RegisterNetEvent('QBCore:Client:OnJobUpdate', function(job)
     if job.type ~= 'leo' and job.type ~= 'ems' then
         removeBlips()
     end

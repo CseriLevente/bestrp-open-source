@@ -5,10 +5,77 @@ Clothes, hair and faces.
 - Made by: snakewiz (Copyright (c) 2021 snakewiz) and iLLeniumStudios, https://github.com/iLLeniumStudios
 - Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0
 - Licence: MIT License (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-23
+- Changed by BestRP, last on 2026-12-26
 - Finished page: `web/dist/index.html`. We changed the finished file, as shown below.
 
 ## What we changed
+
+### `client/stats.lua`
+
+Changed on 2026-12-26, line 19. Original:
+
+```
+Wait(1000) -- Safety Delay
+```
+
+Ours:
+
+```
+local h, a = GetEntityHealth(cache.ped), GetPedArmour(cache.ped) Wait(1000) local now = GetEntityHealth(cache.ped) stats.health = now > 100 and stats.health - math.max(0, h - now) or now stats.armour = math.max(0, stats.armour - math.max(0, a - GetPedArmour(cache.ped))) --[[bestrp:od55]] -- Safety Delay
+```
+
+### `locales/en.lua`
+
+Changed on 2026-12-26, line 326. Original:
+
+```
+tattoo = "Tattoo Shop - Price: $%d",
+```
+
+Ours:
+
+```
+tattoo = "Tattoo Shop - \36%d for each tattoo", --[[bestrp:od28]]
+```
+
+Changed on 2026-12-26, line 363. Original:
+
+```
+title = "Exploit!",
+                description = "You didn't have enough money! Tried to exploit the system!"
+```
+
+Ours:
+
+```
+title = "Not enough cash", description = "This costs more cash than you carry." --[[bestrp:od29]]
+```
+
+### `shared/config.lua`
+
+Changed on 2026-12-25, line 61. Original:
+
+```
+Tattoos = true
+```
+
+Ours:
+
+```
+Tattoos = false --[[bestrp:fh3]]
+```
+
+Changed on 2026-12-26, line 561. Original:
+
+```
+Config.ClothingRooms = {
+```
+
+Ours:
+
+```
+Config.ClothingRooms = { { job = "ambulance", coords = vector4(308.26, -602.24, 43.29, 160.0), size = vector3(1.1, 1.2, 4), rotation = 340, usePoly = false, points = {} }, --[[bestrp:od23]]
+```
 
 ### `shared/theme.lua`
 

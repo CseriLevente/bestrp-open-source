@@ -5,9 +5,23 @@ The pawn shop.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_pawnshop/tree/7ced9287b20fbb1e11c713884f5f2e811452a30e
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-10-22
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
+
+### `client/main.lua`
+
+Changed on 2026-12-26, line 266. Original:
+
+```
+amount = invItem.amount
+```
+
+Ours:
+
+```
+amount = invItem.count --[[bestrp:od17]]
+```
 
 ### `config/client.lua`
 

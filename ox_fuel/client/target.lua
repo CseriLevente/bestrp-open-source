@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-24; GPL-3.0, like the original. Original: https://github.com/overextended/ox_fuel/tree/v1.5.4 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/overextended/ox_fuel/tree/v1.5.4 - what was changed: README.md of this folder.
 local config = require 'config'
 local state  = require 'client.state'
 local utils  = require 'client.utils'
@@ -48,7 +48,7 @@ else
 			onSelect = function()
 				if utils.getMoney() >= config.priceTick then
 					if GetVehicleFuelLevel(state.lastVehicle) >= 100 then
-						return lib.notify({ type = 'error', description = locale('vehicle_full') })
+						return lib.notify({ type = 'error', description = locale('tank_full') --[[bestrp:od56]] })
 					end
 					fuel.startFueling(state.lastVehicle, 1)
 				else

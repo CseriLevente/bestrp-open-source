@@ -48,6 +48,18 @@ Ours:
 coords = vec2(1.0, 1.38), --[[bestrp:look3]] line = "testdrive", label = "Test drive", until_ = gameTimer + time * 1000, icon = "car", order = 40,
 ```
 
+Changed on 2026-12-25, line 573. Original:
+
+```
+if vehPoint.currentDistance <= vehPoint.distance then
+```
+
+Ours:
+
+```
+if (vehPoint.currentDistance or math.huge) <= vehPoint.distance then --[[bestrp:fh2]]
+```
+
 ### `config/shared.lua`
 
 Changed on 2026-10-24, line 264. Original:
@@ -108,4 +120,17 @@ Ours:
 
 ```
 minimumDown = 40, --[[bestrp:vs3]]
+```
+
+Changed on 2026-12-25, line 282. Original:
+
+```
+52.5), vehicle = 'bati' },
+                { coords = vec4(-50.66, -1093.05, 25.44, 222.5), vehicle = 'bati'
+```
+
+Ours:
+
+```
+52.5), vehicle = 'bmx' }, { coords = vec4(-50.66, -1093.05, 25.44, 222.5), vehicle = 'faggio2' --[[bestrp:fh1]]
 ```

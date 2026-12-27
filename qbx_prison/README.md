@@ -5,7 +5,7 @@ The prison.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_prison/tree/977634bbaf1757dba3e6d95f0b7dd3be693e11ae
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-24
+- Changed by BestRP, last on 2026-12-25
 
 ## What we changed
 
@@ -147,7 +147,7 @@ Ours:
 
 ### `config/shared.lua`
 
-Changed on 2026-11-08, line 78. Original:
+Changed on 2026-12-25, line 78. Original:
 
 ```
 spawns = {
@@ -156,7 +156,7 @@ spawns = {
 Ours:
 
 ```
-spawns = { { coords = vec4(1765.67, 2565.91, 46.46, 1.5), animation = 'smoke' } }, bestrpCellSpawns = { --[[bestrp:pr11]]
+spawns = { { coords = vec4(1765.67, 2565.91, 46.46, 87.2), animation = 'smoke' }, { coords = vec4(1766.00, 2563.00, 46.47, 84.9), animation = 'smoke' }, { coords = vec4(1763.00, 2564.00, 46.47, 85.5), animation = 'smoke' }, { coords = vec4(1769.00, 2564.00, 46.47, 85.8), animation = 'smoke' }, { coords = vec4(1761.00, 2566.00, 46.47, 87.0), animation = 'smoke' }, { coords = vec4(1764.00, 2561.00, 46.47, 83.1), animation = 'smoke' }, { coords = vec4(1768.00, 2561.00, 46.47, 83.5), animation = 'smoke' }, { coords = vec4(1761.00, 2562.00, 46.47, 83.7), animation = 'smoke' }, { coords = vec4(1771.00, 2562.00, 46.49, 84.5), animation = 'smoke' }, { coords = vec4(1766.00, 2559.00, 46.47, 81.8), animation = 'smoke' }, { coords = vec4(1759.00, 2564.00, 46.47, 85.2), animation = 'smoke' }, { coords = vec4(1758.00, 2567.00, 46.47, 87.8), animation = 'smoke' } }, bestrpCellSpawns = { --[[bestrp:pr11]]
 ```
 
 ### `locales/en.json`

@@ -9,6 +9,34 @@ The identity card. The flag: Copyright (c) 2017 Go Squared Ltd. (MIT, `../LICENS
 
 ## What we changed
 
+### `config/shared.lua`
+
+Changed on 2026-12-25, lines 16, 22, 28, 34. Original:
+
+```
+https://i.ibb.co/vxvGzg1/card.png
+```
+
+Ours:
+
+```
+
+```
+
+### `fxmanifest.lua`
+
+Changed on 2026-12-25, line 40. Original:
+
+```
+'web/badges/*.png',
+```
+
+Ours:
+
+```
+--[[bestrp:pic4]]
+```
+
 ### `main/client.lua`
 
 Changed on 2026-11-01, line 88. Original:
@@ -112,3 +140,7 @@ Ours:
 ```
 
 ```
+
+### Taken out
+
+These files of the original are not on our server: `web/badges/examplebadge.png`.

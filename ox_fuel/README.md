@@ -5,7 +5,7 @@ Fuel.
 - Made by: Linden, Luke, Dunak and contributors, Overextended, https://github.com/overextended
 - Original: https://github.com/overextended/ox_fuel/tree/v1.5.4
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-24
+- Changed by BestRP, last on 2026-12-26
 
 ## What we changed
 
@@ -87,6 +87,18 @@ Ours:
 
 ```
 if moneyAmount < (petrolCan and config.petrolCan.refillPrice or config.petrolCan.price) then --[[bestrp:fuel6]]
+```
+
+Changed on 2026-12-26, line 51. Original:
+
+```
+locale('vehicle_full')
+```
+
+Ours:
+
+```
+locale('tank_full') --[[bestrp:od56]]
 ```
 
 ### `client/utils.lua`
