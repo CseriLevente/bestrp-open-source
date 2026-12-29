@@ -1,4 +1,4 @@
-/* Changed by BestRP, last on 2026-12-23; AGPL-3.0, like the original. Original: https://github.com/itschip/screencapture/tree/v0.17.2 - what was changed: README.md of this folder. */
+/* Changed by BestRP, last on 2026-12-29; AGPL-3.0, like the original. Original: https://github.com/itschip/screencapture/tree/v0.17.2 - what was changed: README.md of this folder. */
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -33382,7 +33382,7 @@ var uploadStore = new UploadStore();
 var liveStreamStore = new LiveStreamStore();
 async function boot() {
   void checkForUpdates();
-  createServer(uploadStore);
+  /*bestrp:sc2*/
   registerImageHandlers();
   registerStreamHandlers();
   registerLiveStreamHandlers();
