@@ -2,7 +2,7 @@
 
 BestRP is a roleplay server for FiveM. It runs on scripts that other people wrote and give away free. Some of them we have changed.
 Here is every changed file that your game downloads from our server, with the date of the change, the licence, and the people who wrote the
-original. Every file is complete. Version: BestRP v0.13.3.
+original. Every file is complete. Version: BestRP v0.13.4.
 
 - Each folder is one script. Its `README.md` names the makers and the exact version we started from, and shows every change: what stood there, and what stands there now.
   For `qbx_radialmenu` and `PolyZone` it leaves out an old text that came from somewhere else, and says from where. Where we changed a line twice, both steps are shown, in the order in which we made them.
