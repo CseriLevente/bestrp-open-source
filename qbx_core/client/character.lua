@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_core/tree/v1.24.0 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_core/tree/v1.24.0 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local defaultSpawn = require 'config.shared'.defaultSpawn do local n = (cache.serverId or 0) % 12 defaultSpawn = vec4(defaultSpawn.x - 2.1 + n % 3 * 1.4, defaultSpawn.y - 2.1 + n // 3 * 1.4, defaultSpawn.z, defaultSpawn.w) end --[[bestrp:nc8]]
 
@@ -343,7 +343,7 @@ end
 local function chooseCharacter()
     ---@type PlayerEntity[], integer
     local characters, amount = lib.callback.await('qbx_core:server:getCharacters')
-    local firstCharacterCitizenId = characters[1] and characters[1].citizenid
+    if not characters[1] then --[[bestrp:ar1]] local was, done = QBX.PlayerData.citizenid for _ = 1, 80 do if GetResourceState('bestrp_arrival') == 'started' then break end Wait(100) end CreateThread(function() local ok, got = pcall(function() return exports.bestrp_arrival:Newcomer() end) done = ok and got or false end) while done == nil and GetResourceState('bestrp_arrival') == 'started' do Wait(0) end if done then return end if QBX.PlayerData.citizenid ~= was then return spawnDefault() end end local firstCharacterCitizenId = characters[1] and characters[1].citizenid
     previewPed(firstCharacterCitizenId)
 
     randomLocation = config.characters.locations[math.random(1, #config.characters.locations)]

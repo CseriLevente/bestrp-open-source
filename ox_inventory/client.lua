@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/overextended/ox_inventory/tree/v2.47.9 - what was changed: README.md of this folder.
 if not lib then return end
 
 require 'modules.bridge.client'
@@ -1131,7 +1131,7 @@ local function setStateBagHandler(stateId)
 		invOpen = value
 	end)
 
-	AddStateBagChangeHandler('bestrpCuffed', stateId, function(_, _, value) invBusy = value == true end) AddStateBagChangeHandler('invBusy', stateId, function(_, _, value) invBusy = value or LocalPlayer.state.bestrpCuffed == true --[[bestrp:od57]]
+	RegisterNUICallback('bagKeys', function(on, cb) SetNuiFocusKeepInput(on and invOpen) cb(1) end) AddStateBagChangeHandler('bestrpCuffed', stateId, function(_, _, value) invBusy = value == true end) AddStateBagChangeHandler('invBusy', stateId, function(_, _, value) invBusy = value or LocalPlayer.state.bestrpCuffed == true --[[bestrp:od57]]
 	end)
 
     AddStateBagChangeHandler('canUseWeapons', stateId, function(_, _, value)

@@ -5,7 +5,7 @@ Store robberies.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -96,7 +96,7 @@ Ours:
 
 ### `html/index.html`
 
-Written by us, 2026-12-25. It stands in this folder and takes the place of the original's file.
+Written by us, 2026-12-30. It stands in this folder and takes the place of the original's file.
 
 ### Taken out
 

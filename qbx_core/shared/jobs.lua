@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-11-03; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_core/tree/v1.24.0 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_core/tree/v1.24.0 - what was changed: README.md of this folder.
 ---Job names must be lower case (top level table key)
 ---@type table<string, Job>
 return {
@@ -6,6 +6,8 @@ return {
     ['mining'] = { label = 'Miner', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['woodcutting'] = { label = 'Lumberjack', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['washing'] = { label = 'Pressure Washer', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
+    ['carwash'] = { label = 'Car Washer', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
+    ['cleaning'] = { label = 'House Cleaner', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['parcel'] = { label = 'Courier', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['unemployed'] = {
         label = 'Civilian',

@@ -5,7 +5,7 @@ The framework. With pieces of ox_target and ox_core (MIT, `../LICENSES/MIT-ox_ta
 - Made by: Jérémie N'gadi (ESX, Copyright (C) 2015-2021), QBCore, and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_core/tree/v1.24.0
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -69,6 +69,18 @@ Ours:
 
 ```
 local defaultSpawn = require 'config.shared'.defaultSpawn do local n = (cache.serverId or 0) % 12 defaultSpawn = vec4(defaultSpawn.x - 2.1 + n % 3 * 1.4, defaultSpawn.y - 2.1 + n // 3 * 1.4, defaultSpawn.z, defaultSpawn.w) end --[[bestrp:nc8]]
+```
+
+Changed on 2026-12-30, line 346. Original:
+
+```
+local firstCharacterCitizenId = characters[1] and characters[1].citizenid
+```
+
+Ours:
+
+```
+if not characters[1] then --[[bestrp:ar1]] local was, done = QBX.PlayerData.citizenid for _ = 1, 80 do if GetResourceState('bestrp_arrival') == 'started' then break end Wait(100) end CreateThread(function() local ok, got = pcall(function() return exports.bestrp_arrival:Newcomer() end) done = ok and got or false end) while done == nil and GetResourceState('bestrp_arrival') == 'started' do Wait(0) end if done then return end if QBX.PlayerData.citizenid ~= was then return spawnDefault() end end local firstCharacterCitizenId = characters[1] and characters[1].citizenid
 ```
 
 Changed on 2026-12-25, line 442. Original:
@@ -211,7 +223,7 @@ function qbx.drawText3d(params) --[[bestrp:look2]] if bestrpText("Label", params
 
 ### `shared/jobs.lua`
 
-Changed on 2026-11-03, line 4. Original:
+Changed on 2026-12-30, line 4. Original:
 
 ```
 return {
@@ -225,6 +237,8 @@ return {
     ['mining'] = { label = 'Miner', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['woodcutting'] = { label = 'Lumberjack', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['washing'] = { label = 'Pressure Washer', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
+    ['carwash'] = { label = 'Car Washer', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
+    ['cleaning'] = { label = 'House Cleaner', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
     ['parcel'] = { label = 'Courier', defaultDuty = true, grades = { [0] = { name = 'Worker', payment = 0 } } },
 ```
 

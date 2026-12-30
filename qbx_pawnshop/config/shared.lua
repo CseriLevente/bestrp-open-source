@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-10-22; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_pawnshop/tree/7ced9287b20fbb1e11c713884f5f2e811452a30e - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_pawnshop/tree/7ced9287b20fbb1e11c713884f5f2e811452a30e - what was changed: README.md of this folder.
 -- BestRP override of Qbox-project/qbx_pawnshop@7ced9287 config/shared.lua (upstream GPL-3.0; this file stays GPL-3.0).
 -- The recipe's BestRP layer writes it after the download, replacing the upstream file. Keep it in sync when the pin moves.
 -- Changes vs upstream: pawnItems = fixed-price rows for items that exist, melting row 10kgoldchain removed (K-D9),
@@ -37,7 +37,8 @@ return {
         {
             item = 'markedbills',
             price = 300
-        }
+        },
+        { item = 'stolen_goods', price = 25 }
     },
     meltingItems = { -- meltTime is amount of time in minutes per item
         {

@@ -5,7 +5,7 @@ The city hall.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_cityhall/tree/9c1cd7aefdc65c844b3b97199398f0e73bdbc644
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -37,7 +37,7 @@ local now = QBX.PlayerData.job if not now or now.name == 'unemployed' or (shared
 
 ### `config/shared.lua`
 
-Changed on 2026-11-03. Lines with `-` are the original's, lines with `+` ours.
+Changed on 2026-12-30. Lines with `-` are the original's, lines with `+` ours.
 
 ```diff
 --- original
@@ -63,7 +63,7 @@ Changed on 2026-11-03. Lines with `-` are the original's, lines with `+` ours.
 -                },
                  ['weapon'] = {
                      item = 'weaponlicense',
-@@ -38,8 +31,8 @@
+@@ -38,8 +31,10 @@
              trucker = 'Trucker',
              taxi = 'Taxi',
 -            tow = 'Tow Truck',
@@ -73,6 +73,8 @@ Changed on 2026-11-03. Lines with `-` are the original's, lines with `+` ours.
 +            mining = 'Miner',
 +            woodcutting = 'Lumberjack',
 +            washing = 'Pressure Washer',
++            carwash = 'Car Washer',
++            cleaning = 'House Cleaner',
 +            parcel = 'Courier',
          },
      },

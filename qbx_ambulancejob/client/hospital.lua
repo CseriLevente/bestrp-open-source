@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-29; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local bedObject
@@ -287,7 +287,7 @@ CreateThread(function()
                 if not IsEntityPlayingAnim(cache.ped, InBedDict, InBedAnim, 3) then
                     lib.playAnim(cache.ped, InBedDict, InBedAnim, 8.0, 1.0, -1, 1, 0, false, 0, false)
                 end
-                OnKeyPress(leaveBed)
+                if IsEntityAttached(cache.ped) then lib.hideTextUI() leaveBed() else OnKeyPress(leaveBed) end --[[bestrp:od64]]
                 Wait(0)
             end
             lib.hideTextUI()

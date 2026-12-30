@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-26; MIT, like the original. Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-29; MIT, like the original. Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0 - what was changed: README.md of this folder.
 Config = {}
 
 Config.Debug = false
@@ -52,7 +52,7 @@ Config.TrackerClothingOptions = {
 }
 
 Config.NewCharacterSections = {
-    Ped = true,
+    Ped = false, --[[bestrp:fh8]]
     HeadBlend = true,
     FaceFeatures = true,
     HeadOverlays = true,

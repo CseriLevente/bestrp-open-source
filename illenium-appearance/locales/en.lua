@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-26; MIT, like the original. Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; MIT, like the original. Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0 - what was changed: README.md of this folder.
 Locales["en"] = {
     UI = {
         modal = {
@@ -158,8 +158,7 @@ Locales["en"] = {
         gangText = "Manage outfits for Gang"
     },
     cancelled = {
-        title = "Cancelled Customization",
-        description = "Customization not saved"
+        title = "Nothing changed", description = "You look as you came in." --[[bestrp:mi3]]
     },
     outfits = {
         import = {

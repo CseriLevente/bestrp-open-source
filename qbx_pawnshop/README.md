@@ -5,7 +5,7 @@ The pawn shop.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_pawnshop/tree/7ced9287b20fbb1e11c713884f5f2e811452a30e
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -48,7 +48,7 @@ Changed on 2026-10-03. Lines with `-` are the original's, lines with `+` ours.
 
 ### `config/shared.lua`
 
-Changed on 2026-10-22. Lines with `-` are the original's, lines with `+` ours.
+Changed on 2026-12-30. Lines with `-` are the original's, lines with `+` ours.
 
 ```diff
 --- original
@@ -60,7 +60,7 @@ Changed on 2026-10-22. Lines with `-` are the original's, lines with `+` ours.
 +-- no weed rows: the fence is gone (owner 2026-10-21).
  return {
      pawnLocation = {
-@@ -9,36 +13,28 @@
+@@ -9,37 +13,30 @@
          }
      },
 -    pawnItems = {
@@ -95,7 +95,9 @@ Changed on 2026-10-22. Lines with `-` are the original's, lines with `+` ours.
          {
 -            item = 'iphone',
 -            price = math.random(50, 100)
--        },
++            item = 'markedbills',
++            price = 300
+         },
 -        {
 -            item = 'samsungphone',
 -            price = math.random(50, 100)
@@ -103,11 +105,11 @@ Changed on 2026-10-22. Lines with `-` are the original's, lines with `+` ours.
 -        {
 -            item = 'laptop',
 -            price = math.random(50, 100)
-+            item = 'markedbills',
-+            price = 300
-         }
+-        }
++        { item = 'stolen_goods', price = 25 }
      },
-@@ -86,18 +82,6 @@
+     meltingItems = { -- meltTime is amount of time in minutes per item
+@@ -86,18 +83,6 @@
              meltTime = 0.15
          },
 -        {

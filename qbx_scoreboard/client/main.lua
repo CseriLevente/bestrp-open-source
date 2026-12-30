@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-24; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_scoreboard/tree/7fe041f64039ce5dd8baa3afea8d5424836ecc89 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_scoreboard/tree/7fe041f64039ce5dd8baa3afea8d5424836ecc89 - what was changed: README.md of this folder.
 local config = require 'config.client'
 local isScoreboardOpen, onDutyAdmins
 
@@ -45,12 +45,12 @@ end
 
 local function openScoreboard()
     local players, cops, admins = lib.callback.await('qbx_scoreboard:server:getScoreboardData')
-    onDutyAdmins = admins
+    onDutyAdmins = admins --[[bestrp:look8]] local rows = {} for k, v in pairs(GlobalState.illegalActions or {}) do rows[k] = v.label end SendNUIMessage({ action = "setup", items = rows })
 
     SendNUIMessage({
         action = 'open',
         players = players,
-        maxPlayers = config.maxPlayers,
+        maxPlayers = GlobalState.MaxPlayers or config.maxPlayers, --[[bestrp:look7]]
         requiredCops = GlobalState.illegalActions,
         currentCops = cops
     })

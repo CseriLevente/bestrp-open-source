@@ -5,7 +5,7 @@ The medics. Injuries and beds: from mythic_hospital by Alzar (GPL-3.0).
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_ambulancejob/tree/0c2ca3c291300f2d171049742dcf515df6b01415
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-27
+- Changed by BestRP, last on 2026-12-29
 
 ## What we changed
 
@@ -82,6 +82,18 @@ Ours:
 
 ```
 else if not skipOpenCheck then exports.qbx_core:Notify('The bed alone does not heal you. Text a medic (912), or use a bandage from a 24/7 store.', 'inform', 8000) end CanLeaveBed = true --[[bestrp:od54]]
+```
+
+Changed on 2026-12-29, line 290. Original:
+
+```
+OnKeyPress(leaveBed)
+```
+
+Ours:
+
+```
+if IsEntityAttached(cache.ped) then lib.hideTextUI() leaveBed() else OnKeyPress(leaveBed) end --[[bestrp:od64]]
 ```
 
 ### `client/job.lua`

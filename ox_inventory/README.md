@@ -6,7 +6,7 @@ The bag, shops and lockers. The list of items is ours; the entries marked `-- ox
 - Original: https://github.com/overextended/ox_inventory/tree/v2.47.9
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
 - Notices of the makers: `web/build/LICENSE`, `NOTICE.md`
-- Changed by BestRP, last on 2026-12-27
+- Changed by BestRP, last on 2026-12-30
 - Finished pages: `web/build/assets/index.js`, `web/build/index.html`. Their source code is at the address above, and a copy of it in `../sources/ox_inventory-2.47.9.tar.gz`; we changed the finished files, as shown below.
 - `data/crafting.lua` reads two lists from `bestrp_work`, a script of our own. These lists belong to that script and are no part of ox_inventory.
 
@@ -65,7 +65,7 @@ Ours:
 PlayerData.dead = LocalPlayer.state.isDead or nil AddStateBagChangeHandler('isDead' --[[bestrp:od47]], stateId
 ```
 
-Changed on 2026-12-26, line 1134. Original:
+Changed on 2026-12-30, line 1134. Original:
 
 ```
 AddStateBagChangeHandler('invBusy', stateId, function(_, _, value)
@@ -75,7 +75,7 @@ AddStateBagChangeHandler('invBusy', stateId, function(_, _, value)
 Ours:
 
 ```
-AddStateBagChangeHandler('bestrpCuffed', stateId, function(_, _, value) invBusy = value == true end) AddStateBagChangeHandler('invBusy', stateId, function(_, _, value) invBusy = value or LocalPlayer.state.bestrpCuffed == true --[[bestrp:od57]]
+RegisterNUICallback('bagKeys', function(on, cb) SetNuiFocusKeepInput(on and invOpen) cb(1) end) AddStateBagChangeHandler('bestrpCuffed', stateId, function(_, _, value) invBusy = value == true end) AddStateBagChangeHandler('invBusy', stateId, function(_, _, value) invBusy = value or LocalPlayer.state.bestrpCuffed == true --[[bestrp:od57]]
 ```
 
 ### `data/crafting.lua`
@@ -163,12 +163,12 @@ Changed on 2026-11-01. Lines with `-` are the original's, lines with `+` ours.
 
 ### `data/items.lua`
 
-Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
+Changed on 2026-12-30. Lines with `-` are the original's, lines with `+` ours.
 
 ```diff
 --- original
 +++ ours
-@@ -1,226 +1,413 @@
+@@ -1,226 +1,414 @@
 -return {
 -	['testburger'] = {
 -		label = 'Test Burger',
@@ -558,18 +558,19 @@ Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 +        label = 'Marked Bills',
 +        weight = 1000,
 +        stack = true,
-+        description = 'Marked money from a robbery. Sell it at the pawnshop (BestRP)',
++        description = 'Marked money from a robbery. Sell it at the pawnshop',
 +        client = { image = 'money.png' },
 +    },
 +    ['diamond'] = {
 +        label = 'Cut Diamond',
 +        weight = 100,
-+        description = 'Cut diamond melted out of jewellery (BestRP)',
++        description = 'Cut diamond melted out of jewellery',
 +    },
 +    ['diamond_ring'] = { label = 'Diamond Ring', weight = 1500 },
 +    ['goldchain'] = { label = 'Golden Chain', weight = 1500 },
 +    ['rolex'] = { label = 'Golden Watch', weight = 1500 },
 +    ['goldbar'] = { label = 'Gold Bar', weight = 1500 },
++    ['stolen_goods'] = { label = 'Stolen Valuables', weight = 200 },
 +    ['cryptostick'] = { label = 'Crypto Stick', weight = 100 },
 +
 +    -- materials
@@ -614,39 +615,39 @@ Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 +        label = 'Pickaxe',
 +        weight = 2500,
 +        stack = false,
-+        description = 'Mining tool (BestRP)',
++        description = 'Mining tool',
 +    },
 +    ['work_axe'] = {
 +        label = 'Woodcutting Axe',
 +        weight = 2200,
 +        stack = false,
-+        description = 'Tree cutting tool (BestRP)',
++        description = 'Tree cutting tool',
 +    },
 +    ['work_washer'] = {
 +        label = 'Pressure Washer',
 +        weight = 3500,
 +        stack = false,
-+        description = 'Pressure washing tool (BestRP)',
++        description = 'Pressure washing tool',
 +    },
 +    ['ore_stone'] = {
 +        label = 'Raw Ore',
 +        weight = 700,
-+        description = 'Mined ore. Sell it or smelt 4 into an ingot (BestRP)',
++        description = 'Mined ore. Sell it or smelt 4 into an ingot',
 +    },
 +    ['ore_ingot'] = {
 +        label = 'Metal Ingot',
 +        weight = 1200,
-+        description = 'Smelted metal (BestRP)',
++        description = 'Smelted metal',
 +    },
 +    ['wood_log'] = {
 +        label = 'Log',
 +        weight = 1800,
-+        description = 'A cut log. Sell it or saw 2 into a plank (BestRP)',
++        description = 'A cut log. Sell it or saw 2 into a plank',
 +    },
 +    ['wood_plank'] = {
 +        label = 'Plank',
 +        weight = 900,
-+        description = 'A sawn plank (BestRP)',
++        description = 'A sawn plank',
 +    },
 +    ['parcel'] = {
 +        label = 'Parcel',
@@ -654,22 +655,22 @@ Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 +        stack = false,
 +        degrade = 45,
 +        decay = true,
-+        description = 'A parcel for delivery. The label names the address (BestRP)',
++        description = 'A parcel for delivery. The label names the address',
 +    },
 +    ['ore_copper'] = {
 +        label = 'Copper Ore',
 +        weight = 700,
-+        description = 'Mined copper ore (BestRP)',
++        description = 'Mined copper ore',
 +    },
 +    ['ore_silver'] = {
 +        label = 'Silver Ore',
 +        weight = 700,
-+        description = 'Mined silver ore (BestRP)',
++        description = 'Mined silver ore',
 +    },
 +    ['ore_gold'] = {
 +        label = 'Gold Ore',
 +        weight = 700,
-+        description = 'Mined gold ore (BestRP)',
++        description = 'Mined gold ore',
 +    },
 +
 +    -- work: gun parts
@@ -723,38 +724,38 @@ Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 +    ['coca_leaf'] = {
 +        label = 'Coca Leaf',
 +        weight = 150,
-+        description = 'Picked coca leaves. 15 leaves and some cash make 2 bags of coke at a lab (BestRP)',
++        description = 'Picked coca leaves. 15 leaves and some cash make 2 bags of coke at a lab',
 +    },
 +    ['opium_pod'] = {
 +        label = 'Opium Pod',
 +        weight = 200,
-+        description = 'Harvested opium pods. 20 pods and some cash make 2 bags of heroin at a lab (BestRP)',
++        description = 'Harvested opium pods. 20 pods and some cash make 2 bags of heroin at a lab',
 +    },
 +    ['heroin_bag'] = {
 +        label = 'Heroin Bag',
 +        weight = 60,
-+        description = 'A bag of heroin (BestRP)',
++        description = 'A bag of heroin',
 +    },
 +    ['meth_pseudo'] = {
 +        label = 'Pseudoephedrine Pills',
 +        weight = 100,
 +        stack = true,
 +        close = true,
-+        description = 'Cold medicine in bulk. Bought from the chemical supplier (BestRP)',
++        description = 'Cold medicine in bulk. Bought from the chemical supplier',
 +    },
 +    ['meth_kit'] = {
 +        label = 'Chemical Kit',
 +        weight = 1500,
 +        stack = false,
 +        close = true,
-+        description = 'Glassware and reagents for a cook in a van, eight cooks per kit (BestRP)',
++        description = 'Glassware and reagents for a cook in a van, eight cooks per kit',
 +    },
 +    ['meth_bag'] = {
 +        label = 'Meth Bag',
 +        weight = 60,
 +        stack = true,
 +        close = true,
-+        description = 'A bag of crystal. Sold at the drop-off (BestRP)',
++        description = 'A bag of crystal. Sold at the drop-off',
 +    },
 +
 +    -- work: fishing
@@ -762,47 +763,47 @@ Changed on 2026-12-27. Lines with `-` are the original's, lines with `+` ours.
 +        label = 'Fishing Rod',
 +        weight = 1500,
 +        stack = false,
-+        description = 'For fishing at the pier. Good for 150 casts (BestRP)',
++        description = 'For fishing at the pier. Good for 150 casts',
 +    },
 +    ['fish_bait'] = {
 +        label = 'Bait',
 +        weight = 10,
-+        description = 'One for each cast (BestRP)',
++        description = 'One for each cast',
 +    },
 +    ['fish_mackerel'] = {
 +        label = 'Mackerel',
 +        weight = 400,
-+        description = 'A small fish from the sea. The fish stand buys it (BestRP)',
++        description = 'A small fish from the sea. The fish stand buys it',
 +    },
 +    ['fish_bass'] = {
 +        label = 'Sea Bass',
 +        weight = 800,
-+        description = 'A fish from the sea. The fish stand buys it (BestRP)',
++        description = 'A fish from the sea. The fish stand buys it',
 +    },
 +    ['fish_snapper'] = {
 +        label = 'Red Snapper',
 +        weight = 1200,
-+        description = 'A fine fish from the sea. The fish stand buys it (BestRP)',
++        description = 'A fine fish from the sea. The fish stand buys it',
 +    },
 +    ['fish_tuna'] = {
 +        label = 'Tuna',
 +        weight = 3000,
-+        description = 'A big catch from the sea. The fish stand buys it (BestRP)',
++        description = 'A big catch from the sea. The fish stand buys it',
 +    },
 +    ['fish_trout'] = {
 +        label = 'Trout',
 +        weight = 500,
-+        description = 'A small fish from the lake. The fish stand buys it (BestRP)',
++        description = 'A small fish from the lake. The fish stand buys it',
 +    },
 +    ['fish_catfish'] = {
 +        label = 'Catfish',
 +        weight = 1200,
-+        description = 'A fine fish from the lake. The fish stand buys it (BestRP)',
++        description = 'A fine fish from the lake. The fish stand buys it',
 +    },
 +    ['fish_sturgeon'] = {
 +        label = 'Sturgeon',
 +        weight = 3000,
-+        description = 'A big catch from the lake. The fish stand buys it (BestRP)',
++        description = 'A big catch from the lake. The fish stand buys it',
 +    },
  }
  

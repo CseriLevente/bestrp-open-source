@@ -5,7 +5,7 @@ The list of players. `html/jquery.js` is jQuery 3.6.0, unchanged (MIT, `../LICEN
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_scoreboard/tree/7fe041f64039ce5dd8baa3afea8d5424836ecc89
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -21,6 +21,30 @@ Ours:
 
 ```
 coords = vec3(pedCoords.x, pedCoords.y, pedCoords.z + 1.0), --[[bestrp:look4]] entity = player.ped, up = 1.0,
+```
+
+Changed on 2026-12-30, line 53. Original:
+
+```
+maxPlayers = config.maxPlayers,
+```
+
+Ours:
+
+```
+maxPlayers = GlobalState.MaxPlayers or config.maxPlayers, --[[bestrp:look7]]
+```
+
+Changed on 2026-12-30, line 48. Original:
+
+```
+onDutyAdmins = admins
+```
+
+Ours:
+
+```
+onDutyAdmins = admins --[[bestrp:look8]] local rows = {} for k, v in pairs(GlobalState.illegalActions or {}) do rows[k] = v.label end SendNUIMessage({ action = "setup", items = rows })
 ```
 
 ### `html/style.css`
