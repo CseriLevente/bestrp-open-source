@@ -5,7 +5,7 @@ Voice.
 - Made by: Dillon Skaggs (AvarianKnight), https://github.com/AvarianKnight/pma-voice (Copyright (c) 2021 Dillon Skaggs)
 - Original: https://github.com/AvarianKnight/pma-voice/tree/6c9d96ed7a02e30912f1a0ce92629bf9afbbca8c
 - Licence: MIT License (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2026-12-31
 - Finished pages: `ui/index.html`, `ui/js/app.js`. Their source code is in the folder `voice-ui/` at the address above; we changed the finished files, as shown below.
 
 ## What we changed
@@ -36,6 +36,18 @@ Ours:
 
 ```
 server_scripts { "@ox_lib/init.lua", --[[bestrp:pv1]]
+```
+
+Changed on 2026-12-31, line 29. Original:
+
+```
+'server/**/*.js'
+```
+
+Ours:
+
+```
+--[[bestrp:mp6]]
 ```
 
 Changed on 2026-12-25, line 32. Original:

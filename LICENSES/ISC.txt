@@ -3,9 +3,6 @@ ISC License
 These libraries are inside pages and files of the scripts on our server (libraries.csv says in which ones). Each of them is under this licence;
 its text stands below, after their copyright lines.
 
-dezalgo 1.0.4
-  Copyright (c) Isaac Z. Schlueter and Contributors
-
 inherits 2.0.3, 2.0.4
   Copyright (c) Isaac Z. Schlueter
 
@@ -15,18 +12,9 @@ lucide 0.307.0
 lucide-svelte 0.307.0
   Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
 
-once 1.4.0
-  Copyright (c) Isaac Z. Schlueter and Contributors
-
 picocolors 1.0.0, 1.1.1
   Copyright (c) 2021 Alexey Raspopov, Kostiantyn Denysov, Anton Verinov
   Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov
-
-setprototypeof 1.2.0
-  Copyright (c) 2015, Wes Todd
-
-wrappy 1.0.2
-  Copyright (c) Isaac Z. Schlueter and Contributors
 
 yaml 1.10.2
   Copyright 2018 Eemeli Aro <eemeli@gmail.com>

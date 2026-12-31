@@ -2,7 +2,7 @@
 
 BestRP runs on the work of many people. Thank you!
 
-This page is for BestRP v0.14.2. `*` = changed by us.
+This page is for BestRP v0.14.3. `*` = changed by us.
 
 ## Scripts
 
@@ -20,7 +20,6 @@ This page is for BestRP v0.14.2. `*` = changed by us.
 - scully_emotemenu\* (GPL-3.0): Scully and Dullpear, https://github.com/Scullyy/scully_emotemenu
 - ps-dispatch\* (GPL-3.0): Project Sloth with OK1ez, Candrex, Lenzh and LeSiiN, https://github.com/Project-Sloth/ps-dispatch; from a script Copyright (c) 2021 thelindat (MIT)
 - Renewed-Weathersync (GPL-3.0): FjamZoo of Renewed Scripts, https://github.com/Renewed-Scripts/Renewed-Weathersync
-- screencapture\* (AGPL-3.0): itschip, https://github.com/itschip/screencapture; the drawing of the game's picture by the Cfx.re collective (MIT), a small function by d0p3t (Remco Troost)
 - npwd\* (GPL-3.0): Copyright (C) 2021 Project Error (itschip, erik-sn, TasoOneAsia, kidz, RockySouthpaw, SamShanks, c-wide and mojito), https://github.com/project-error/npwd; a small function by d0p3t (Remco Troost)
 - illenium-appearance\* (MIT): Copyright (c) 2021 snakewiz, and iLLeniumStudios
 - pma-voice\* (MIT): Copyright (c) 2021 Dillon Skaggs (AvarianKnight)
@@ -31,9 +30,9 @@ This page is for BestRP v0.14.2. `*` = changed by us.
 
 ## Our changes and the licence texts
 
-https://github.com/CseriLevente/bestrp-open-source holds each file that we changed and that your game downloads, with the date of the change and what stood there before. Every file is complete. Each changed file is under the licence of its script. The changed server file of screencapture is there, too: its licence, the AGPL-3.0, offers it to everybody who uses it over the network. What we did not change is at the address of its makers; the folder names the version of every script.
+https://github.com/CseriLevente/bestrp-open-source holds each file that we changed and that your game downloads, with the date of the change and what stood there before. Every file is complete. Each changed file is under the licence of its script. What we did not change is at the address of its makers; the folder names the version of every script.
 
-The folder has the texts of the licences, too: GPL, LGPL, AGPL, MIT, BSD, ISC, Apache-2.0, MPL-2.0 and OFL. Three others are only linked: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/legalcode and CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/legalcode
+The folder has the texts of the licences, too: GPL, LGPL, MIT, BSD, ISC, Apache-2.0, MPL-2.0 and OFL. Three others are only linked: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/legalcode and CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 ## Cars, pictures, sounds, fonts
 
@@ -52,7 +51,6 @@ The folder has the texts of the licences, too: GPL, LGPL, AGPL, MIT, BSD, ISC, A
 
 - The pages of the scripts contain many free libraries. The list with the licence of each one is in the folder named above (`libraries.csv`). Among them: React, Vue, Svelte and Mantine (MIT), DOMPurify by Cure53 (Apache-2.0)
 - jQuery (MIT): Copyright OpenJS Foundation and other contributors, https://jquery.org/license
-- Mediabunny (MPL-2.0) in screencapture: source at https://github.com/Vanilagy/mediabunny, two small changes in `patches/mediabunny@1.40.1.patch` of screencapture
 
 Contact: bestrustservers@gmail.com
 

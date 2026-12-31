@@ -5,9 +5,24 @@ The mechanics.
 - Made by: QBCore, https://github.com/qbcore-fivem (Copyright (C) 2021 Joshua Eger), and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_mechanicjob/tree/df4f23fcd0716a4e5e35c7ee6b39f48e93f232f9
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2026-12-31
 
 ## What we changed
+
+### `client/damage-effects.lua`
+
+Changed on 2026-12-31, line 197. Original:
+
+```
+TriggerServerEvent("vehiclemod:server:updatePart", plate, "engine", engineHealth)
+        TriggerServerEvent("vehiclemod:server:updatePart", plate, "body", bodyHealth)
+```
+
+Ours:
+
+```
+local was = VehicleStatus[plate] if effectTimer == 0 or was.engine ~= math.max(0, math.min(1000, engineHealth)) then TriggerServerEvent("vehiclemod:server:updatePart", plate, "engine", engineHealth) end if was.body ~= math.max(0, math.min(1000, bodyHealth)) then TriggerServerEvent("vehiclemod:server:updatePart", plate, "body", bodyHealth) end --[[bestrp:mp1]]
+```
 
 ### `client/main.lua`
 

@@ -5,7 +5,7 @@ The base of the phone. The phone's screen is ours. The maker's own screen with i
 - Made by: Project Error (itschip, erik-sn, TasoOneAsia, kidz, RockySouthpaw, SamShanks, c-wide and mojito), https://github.com/project-error/npwd (Copyright (C) 2021 Project Error); a small function by d0p3t (Remco Troost)
 - Original: https://github.com/project-error/npwd/tree/3.16.0
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder); the full text: `../LICENSES/GPL-3.0.txt`
-- Changed by BestRP, last on 2026-12-27
+- Changed by BestRP, last on 2026-12-31
 - Finished page: `dist/game/client/client.js`. Its source code is at the address above, and a copy of it in `../sources/npwd-3.16.0.tar.gz`; we changed the finished file, as shown below.
 - `dist/html/index.html` is written by us and takes the place of the maker's page. It only opens the page of `bestrp_phone`, a script of our own that is no part of npwd.
 
@@ -169,6 +169,18 @@ Ours:
 
 ```
 --[[bestrp:np1]]
+```
+
+Changed on 2026-12-31, line 27. Original:
+
+```
+"screenshot-basic",
+```
+
+Ours:
+
+```
+--[[bestrp:mp5]]
 ```
 
 ### Taken out

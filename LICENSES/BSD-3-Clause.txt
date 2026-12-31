@@ -3,13 +3,6 @@ BSD 3-Clause License
 These libraries are inside pages and files of the scripts on our server (libraries.csv says in which ones). Each of them is under this licence;
 its text stands below, after their copyright lines.
 
-@hapi/bourne 3.0.0
-  Copyright (c) 2019-2022, Project contributors
-  Copyright (c) 2019-2020, Sideway Inc
-  All rights reserved.
-  In the third condition: The names of any contributors may not be used to endorse or promote products
-  derived from this software without specific prior written permission.
-
 diff 5.2.0
   Copyright (c) 2009-2015, Kevin Decker <kpdecker@gmail.com>
   All rights reserved.
@@ -18,10 +11,6 @@ hoist-non-react-statics 3.3.2
   Copyright (c) 2015, Yahoo! Inc. All rights reserved.
   In the third condition: Neither the name of Yahoo! Inc. nor the names of YUI's contributors may be used to endorse or promote products
   derived from this software without specific prior written permission.
-
-qs 6.9.6, 6.11.0, 6.14.0
-  Copyright (c) 2014, Nathan LaFreniere and other contributors
-  All rights reserved.
 
 react-transition-group 4.4.5
   Copyright (c) 2018, React Community

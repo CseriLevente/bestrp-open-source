@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/project-error/npwd/tree/3.16.0 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-31; GPL-3.0, like the original. Original: https://github.com/project-error/npwd/tree/3.16.0 - what was changed: README.md of this folder.
 fx_version("cerulean")
 game("gta5")
 description("js runtime monkaW")
@@ -24,6 +24,6 @@ files({
 })
 
 dependency({
-	"screenshot-basic",
+	--[[bestrp:mp5]]
 	"pma-voice",
 })
