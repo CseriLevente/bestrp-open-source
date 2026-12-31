@@ -5,10 +5,24 @@ Clothes, hair and faces.
 - Made by: snakewiz (Copyright (c) 2021 snakewiz) and iLLeniumStudios, https://github.com/iLLeniumStudios
 - Original: https://github.com/iLLeniumStudios/illenium-appearance/tree/v5.7.0
 - Licence: MIT License (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-30
+- Changed by BestRP, last on 2026-12-31
 - Finished page: `web/dist/index.html`. We changed the finished file, as shown below.
 
 ## What we changed
+
+### `client/client.lua`
+
+Changed on 2026-12-31, line 93. Original:
+
+```
+config.components   = Config.NewCharacterSections.Components
+```
+
+Ours:
+
+```
+config.components = Config.NewCharacterSections.Components local parts = config.componentConfig parts.masks, parts.bags, parts.bodyArmor = false, false, false --[[bestrp:fh9]]
+```
 
 ### `client/stats.lua`
 
