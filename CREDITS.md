@@ -2,7 +2,7 @@
 
 BestRP runs on the work of many people. Thank you!
 
-This page is for BestRP v0.14.1. `*` = changed by us.
+This page is for BestRP v0.14.2. `*` = changed by us.
 
 ## Scripts
 
