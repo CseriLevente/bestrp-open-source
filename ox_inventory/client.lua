@@ -1307,7 +1307,7 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 			end
 
 			if IsControlJustReleased(0, 38) then
-				(function(_, _, done, id) CreateThread(function() if lib.alertDialog({ header = locale('license', point.type:gsub('^%l', string.upper)), content = ('It costs \36%s in cash. Do you want to buy it?'):format(lib.math.groupdigits(point.price)), centered = true, cancel = true }) == 'confirm' then lib.callback('ox_inventory:buyLicense', 1000, done, id) end end) end) --[[bestrp:od13]] ('ox_inventory:buyLicense', 1000, function(success, message)
+				(function(_, _, done, id) CreateThread(function() if lib.alertDialog({ header = locale('license', point.type:gsub('^%l', string.upper)), content = ('It costs \36%s in cash. With it you may carry a gun. Without it a gun on you is a crime. Do you want to buy it?'):format(lib.math.groupdigits(point.price)), centered = true, cancel = true }) == 'confirm' then lib.callback('ox_inventory:buyLicense', 1000, done, id) end end) end) --[[bestrp:od13]] ('ox_inventory:buyLicense', 1000, function(success, message)
 					if success ~= nil then
 						lib.notify({
 							id = message,

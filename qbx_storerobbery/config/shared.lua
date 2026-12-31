@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-23; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_storerobbery/tree/9ba1cc7f76644a98d0819a8c2bb22aa6f3310822 - what was changed: README.md of this folder.
 return {
     minimumCops = GetConvarInt('bestrp:crime:storeMinCops', 2), -- BESTRP K-D4: replicated convar (setr), see bestrp.cfg
     notEnoughCopsNotify = true,
@@ -75,8 +75,7 @@ return {
 
     safes = {
         [1] = {coords = vec3(-709.74, -904.15, 19.21), type = "keypad", robbed = false, camId = 2},
-        [2] = {coords = vec3(31.19, -1339.27, 29.5), type = "keypad", robbed = false, camId = 4},
-        [3] = {coords = vec3(28.15, -1339.23, 29.5), type = "keypad", robbed = false, camId = 6},
+        [2] = {coords = vec3(28.15, -1339.23, 29.5), type = "keypad", robbed = false, camId = 4}, [3] = {coords = --[[bestrp:sk6]] vec3(-43.43, -1748.3, 29.42), type = "keypad", robbed = false, camId = 6},
         [4] = {coords = vec3(1159.46, -314.05, 69.2), type = "keypad", robbed = false, camId = 8},
         [5] = {coords = vec3(378.11, 333.36, 103.57), type = "keypad", robbed = false, camId = 10},
         [6] = {coords = vec3(-1829.27, 798.76, 138.19), type = "keypad", robbed = false, camId = 12},

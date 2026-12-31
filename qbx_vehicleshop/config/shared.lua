@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-25; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_vehicleshop/tree/3d9ed8a5befbea788f12a06ca078ddfe20a07455 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2026-12-30; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_vehicleshop/tree/3d9ed8a5befbea788f12a06ca078ddfe20a07455 - what was changed: README.md of this folder.
 return {
     finance = {
         minimumDown = 40, --[[bestrp:vs3]] -- minimum percentage allowed down
@@ -359,7 +359,7 @@ return {
                 limit = 5.0,
                 endBehavior = 'return'
             },
-            returnLocation = vec3(-714.34, -1343.31, 0.0),
+            returnLocation = vec3(-738.25, -1334.38, 1.6) --[[bestrp:vs4]],
             vehicleSpawns = {
                 vec4(-727.87, -1353.1, -0.17, 137.09),
             },

@@ -2,7 +2,7 @@
 
 BestRP is a roleplay server for FiveM. It runs on scripts that other people wrote and give away free. Some of them we have changed.
 Here is every changed file that your game downloads from our server, with the date of the change, the licence, and the people who wrote the
-original. Every file is complete. Version: BestRP v0.14.0.
+original. Every file is complete. Version: BestRP v0.14.1.
 
 - Each folder is one script. Its `README.md` names the makers and the exact version we started from, and shows every change: what stood there, and what stands there now.
   For `qbx_radialmenu` and `PolyZone` it leaves out an old text that came from somewhere else, and says from where. Where we changed a line twice, both steps are shown, in the order in which we made them.
@@ -50,7 +50,7 @@ original. Every file is complete. Version: BestRP v0.14.0.
 | [qbx_taxijob](qbx_taxijob/) | the taxi | QBCore and Qbox | [Qbox-project/qbx_taxijob f386f56bd3e0](https://github.com/Qbox-project/qbx_taxijob/tree/f386f56bd3e07e1dd0123dd2fd3e476726513919) | GPL-3.0 | 4 | 2026-12-25 |
 | [qbx_truckerjob](qbx_truckerjob/) | the truck driver | QBCore and Qbox | [Qbox-project/qbx_truckerjob 305ab83c507e](https://github.com/Qbox-project/qbx_truckerjob/tree/305ab83c507e8c5fc91f7ecc6d95f6082418b422) | GPL-3.0 | 1 | 2026-12-26 |
 | [qbx_vehiclekeys](qbx_vehiclekeys/) | car keys | QBCore and Qbox | [Qbox-project/qbx_vehiclekeys 29bc1ee6b550](https://github.com/Qbox-project/qbx_vehiclekeys/tree/29bc1ee6b5500392b05c737934dec38756d75f3e) | GPL-3.0 | 2 | 2026-12-25 |
-| [qbx_vehicleshop](qbx_vehicleshop/) | the car dealer | QBCore and Qbox | [Qbox-project/qbx_vehicleshop 3d9ed8a5befb](https://github.com/Qbox-project/qbx_vehicleshop/tree/3d9ed8a5befbea788f12a06ca078ddfe20a07455) | GPL-3.0 | 2 | 2026-12-25 |
+| [qbx_vehicleshop](qbx_vehicleshop/) | the car dealer | QBCore and Qbox | [Qbox-project/qbx_vehicleshop 3d9ed8a5befb](https://github.com/Qbox-project/qbx_vehicleshop/tree/3d9ed8a5befbea788f12a06ca078ddfe20a07455) | GPL-3.0 | 2 | 2026-12-30 |
 | [qbx_weed](qbx_weed/) | plants | QBCore and Qbox | [Qbox-project/qbx_weed 04fe6bac0fdb](https://github.com/Qbox-project/qbx_weed/tree/04fe6bac0fdbfce9224f3f848ee30cde933f60ae) | GPL-3.0 | 1 | 2026-11-03 |
 | [screencapture](screencapture/) | pictures for the police file | itschip | [itschip/screencapture v0.17.2](https://github.com/itschip/screencapture/tree/v0.17.2) | AGPL-3.0 | 1 | 2026-12-29 |
 | [scully_emotemenu](scully_emotemenu/) | emotes | Scully and Dullpear | [Scullyy/scully_emotemenu ed70967ad387](https://github.com/Scullyy/scully_emotemenu/tree/ed70967ad387efb7c30c6be009e5c54677ef2d0b) | GPL-3.0 | 4 | 2026-12-26 |

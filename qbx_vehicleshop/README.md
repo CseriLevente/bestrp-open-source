@@ -5,7 +5,7 @@ The car dealer.
 - Made by: QBCore, https://github.com/qbcore-fivem, and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_vehicleshop/tree/3d9ed8a5befbea788f12a06ca078ddfe20a07455
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-25
+- Changed by BestRP, last on 2026-12-30
 
 ## What we changed
 
@@ -133,4 +133,16 @@ Ours:
 
 ```
 52.5), vehicle = 'bmx' }, { coords = vec4(-50.66, -1093.05, 25.44, 222.5), vehicle = 'faggio2' --[[bestrp:fh1]]
+```
+
+Changed on 2026-12-30, line 362. Original:
+
+```
+vec3(-714.34, -1343.31, 0.0)
+```
+
+Ours:
+
+```
+vec3(-738.25, -1334.38, 1.6) --[[bestrp:vs4]]
 ```

@@ -41,7 +41,7 @@ local ok, drawn = pcall(function() return exports.bestrp_compat:Sign(point.inv, 
         end
 ```
 
-Changed on 2026-12-26, line 1310. Original:
+Changed on 2026-12-30, line 1310. Original:
 
 ```
 lib.callback('ox_inventory:buyLicense', 1000, function(success, message)
@@ -50,7 +50,7 @@ lib.callback('ox_inventory:buyLicense', 1000, function(success, message)
 Ours:
 
 ```
-(function(_, _, done, id) CreateThread(function() if lib.alertDialog({ header = locale('license', point.type:gsub('^%l', string.upper)), content = ('It costs \36%s in cash. Do you want to buy it?'):format(lib.math.groupdigits(point.price)), centered = true, cancel = true }) == 'confirm' then lib.callback('ox_inventory:buyLicense', 1000, done, id) end end) end) --[[bestrp:od13]] ('ox_inventory:buyLicense', 1000, function(success, message)
+(function(_, _, done, id) CreateThread(function() if lib.alertDialog({ header = locale('license', point.type:gsub('^%l', string.upper)), content = ('It costs \36%s in cash. With it you may carry a gun. Without it a gun on you is a crime. Do you want to buy it?'):format(lib.math.groupdigits(point.price)), centered = true, cancel = true }) == 'confirm' then lib.callback('ox_inventory:buyLicense', 1000, done, id) end end) end) --[[bestrp:od13]] ('ox_inventory:buyLicense', 1000, function(success, message)
 ```
 
 Changed on 2026-12-26, line 1166. Original:

@@ -49,7 +49,7 @@ Ours:
     minimumCops = GetConvarInt('bestrp:crime:storeMinCops', 2), -- BESTRP K-D4: replicated convar (setr), see bestrp.cfg
 ```
 
-Changed on 2026-10-03, lines 91, 92, 93, 94, 95, 113, 114, 115 and 3 more. Original:
+Changed on 2026-10-03, lines 90, 91, 92, 93, 94, 112, 113, 114 and 3 more. Original:
 
 ```
 type = "padlock"
@@ -75,6 +75,19 @@ Ours:
 
 ```
 safeKey = 15, camId = 29}, [30] = {coords = vec3(-1486.26, -378.0, 40.16), robbed = false, time = 0, safeKey = 16, camId = 30}, [31] = {coords = vec3(1134.15, -982.53, 46.41), robbed = false, time = 0, safeKey = 17, camId = 31}, [32] = {coords = vec3(1165.9, 2710.81, 38.15), robbed = false, time = 0, safeKey = 18, camId = 32}, [33] = {coords = vec3(-2966.46, 390.89, 15.04), robbed = false, time = 0, safeKey = 19, camId = 33} --[[bestrp:sk5]]
+```
+
+Changed on 2026-12-30, line 78. Original:
+
+```
+31.19, -1339.27, 29.5), type = "keypad", robbed = false, camId = 4},
+        [3] = {coords = vec3(28.15, -1339.23, 29.5)
+```
+
+Ours:
+
+```
+28.15, -1339.23, 29.5), type = "keypad", robbed = false, camId = 4}, [3] = {coords = --[[bestrp:sk6]] vec3(-43.43, -1748.3, 29.42)
 ```
 
 ### `fxmanifest.lua`
