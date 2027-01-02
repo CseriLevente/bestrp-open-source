@@ -5,13 +5,13 @@ Garages.
 - Made by: QBCore, https://github.com/qbcore-fivem, and Qbox, https://github.com/Qbox-project
 - Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7
 - Licence: GNU General Public License v3.0 (`LICENSE` in this folder)
-- Changed by BestRP, last on 2026-12-26
+- Changed by BestRP, last on 2027-01-02
 
 ## What we changed
 
 ### `client/main.lua`
 
-Changed on 2026-10-07, line 236. Original:
+Changed on 2026-10-07, line 234. Original:
 
 ```
 lib.callback.await('qbx_garages:server:parkVehicle',
@@ -23,7 +23,45 @@ Ours:
 local bestrpFuel = GetVehicleFuelLevel(vehicle) SetVehicleFixed(vehicle) SetVehicleDeformationFixed(vehicle) SetVehicleFuelLevel(vehicle, bestrpFuel) --[[bestrp:nr18]] lib.callback.await('qbx_garages:server:parkVehicle',
 ```
 
-Changed on 2026-12-26, line 194. Original:
+Changed on 2027-01-01, line 203. Original:
+
+```
+description = vehicleEntity.props.plate,
+```
+
+Ours:
+
+```
+description = vehicleEntity.note or vehicleEntity.props.plate, --[[bestrp:ag2]]
+```
+
+Changed on 2027-01-02, line 138. Original:
+
+```
+if garageInfo.type == GarageType.DEPOT then
+```
+
+Ours:
+
+```
+if vehicle.outside and vehicle.outside.bring then options[#options + 1] = { title = vehicle.outside.bring, icon = "fa-truck-ramp-box", arrow = true, onSelect = function() takeOutOfGarage(vehicle.id, garageName, accessPoint) end } end if not vehicle.outside then --[[bestrp:ag3]]
+```
+
+Changed on 2027-01-01, line 150. Original:
+
+```
+title = 'Your vehicle is already out...',
+                icon = VehicleType.CAR,
+                readOnly = true,
+```
+
+Ours:
+
+```
+title = vehicle.outside.text, icon = "car", readOnly = not vehicle.outside.x, onSelect = function() SetNewWaypoint(vehicle.outside.x + 0.0, vehicle.outside.y + 0.0) exports.qbx_core:Notify("Marked on your map.", "inform") end, --[[bestrp:ag4]]
+```
+
+Changed on 2026-12-26, line 192. Original:
 
 ```
 table.sort(vehicleEntities, function(a, b)

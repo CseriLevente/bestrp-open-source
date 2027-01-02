@@ -1,4 +1,4 @@
--- Changed by BestRP, last on 2026-12-26; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7 - what was changed: README.md of this folder.
+-- Changed by BestRP, last on 2027-01-02; GPL-3.0, like the original. Original: https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7 - what was changed: README.md of this folder.
 local config = require 'config.client'
 if not config.enableClient then return end
 local VEHICLES = exports.qbx_core:GetVehiclesByName()
@@ -135,7 +135,7 @@ local function displayVehicleInfo(vehicle, garageName, garageInfo, accessPoint)
     }
 
     if vehicle.state == VehicleState.OUT then
-        if garageInfo.type == GarageType.DEPOT then
+        if vehicle.outside and vehicle.outside.bring then options[#options + 1] = { title = vehicle.outside.bring, icon = "fa-truck-ramp-box", arrow = true, onSelect = function() takeOutOfGarage(vehicle.id, garageName, accessPoint) end } end if not vehicle.outside then --[[bestrp:ag3]]
             options[#options + 1] = {
                 title = 'Take out',
                 icon = 'fa-truck-ramp-box',
@@ -147,9 +147,7 @@ local function displayVehicleInfo(vehicle, garageName, garageInfo, accessPoint)
             }
         else
             options[#options + 1] = {
-                title = 'Your vehicle is already out...',
-                icon = VehicleType.CAR,
-                readOnly = true,
+                title = vehicle.outside.text, icon = "car", readOnly = not vehicle.outside.x, onSelect = function() SetNewWaypoint(vehicle.outside.x + 0.0, vehicle.outside.y + 0.0) exports.qbx_core:Notify("Marked on your map.", "inform") end, --[[bestrp:ag4]]
             }
         end
     elseif vehicle.state == VehicleState.GARAGED then
@@ -202,7 +200,7 @@ local function openGarageMenu(garageName, garageInfo, accessPoint)
 
         options[#options + 1] = {
             title = vehicleLabel,
-            description = vehicleEntity.props.plate,
+            description = vehicleEntity.note or vehicleEntity.props.plate, --[[bestrp:ag2]]
             arrow = true,
             onSelect = function()
                 displayVehicleInfo(vehicleEntity, garageName, garageInfo, accessPoint)

@@ -2,7 +2,7 @@
 
 BestRP is a roleplay server for FiveM. It runs on scripts that other people wrote and give away free. Some of them we have changed.
 Here is every changed file that your game downloads from our server, with the date of the change, the licence, and the people who wrote the
-original. Every file is complete. Version: BestRP v0.14.4.
+original. Every file is complete. Version: BestRP v0.14.6.
 
 - Each folder is one script. Its `README.md` names the makers and the exact version we started from, and shows every change: what stood there, and what stands there now.
   For `qbx_radialmenu` and `PolyZone` it leaves out an old text that came from somewhere else, and says from where. Where we changed a line twice, both steps are shown, in the order in which we made them.
@@ -34,7 +34,7 @@ original. Every file is complete. Version: BestRP v0.14.4.
 | [qbx_cityhall](qbx_cityhall/) | the city hall | QBCore and Qbox | [Qbox-project/qbx_cityhall 9c1cd7aefdc6](https://github.com/Qbox-project/qbx_cityhall/tree/9c1cd7aefdc65c844b3b97199398f0e73bdbc644) | GPL-3.0 | 3 | 2026-12-30 |
 | [qbx_core](qbx_core/) | the framework | ESX, QBCore and Qbox | [Qbox-project/qbx_core v1.24.0](https://github.com/Qbox-project/qbx_core/tree/v1.24.0) | GPL-3.0 | 7 | 2026-12-30 |
 | [qbx_customs](qbx_customs/) | tuning | Jorn, PrinceAlbert, Qbox and QBCore | [Qbox-project/qbx_customs 31d6c96e5a1e](https://github.com/Qbox-project/qbx_customs/tree/31d6c96e5a1ea5a885fbd110267f7d5e164fb32f) | GPL-3.0 | 2 | 2026-10-26 |
-| [qbx_garages](qbx_garages/) | garages | QBCore and Qbox | [Qbox-project/qbx_garages 969c29d7396a](https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7) | GPL-3.0 | 2 | 2026-12-26 |
+| [qbx_garages](qbx_garages/) | garages | QBCore and Qbox | [Qbox-project/qbx_garages 969c29d7396a](https://github.com/Qbox-project/qbx_garages/tree/969c29d7396adc126183aeaf880688aae9888cf7) | GPL-3.0 | 2 | 2027-01-02 |
 | [qbx_idcard](qbx_idcard/) | the identity card | uyuyorum and Qbox | [Qbox-project/qbx_idcard d7594012d398](https://github.com/Qbox-project/qbx_idcard/tree/d7594012d398bad6b0726e59cf45ea67fda3f67c) | GPL-3.0 | 6 | 2026-12-25 |
 | [qbx_mechanicjob](qbx_mechanicjob/) | the mechanics | QBCore and Qbox | [Qbox-project/qbx_mechanicjob df4f23fcd071](https://github.com/Qbox-project/qbx_mechanicjob/tree/df4f23fcd0716a4e5e35c7ee6b39f48e93f232f9) | GPL-3.0 | 3 | 2026-12-31 |
 | [qbx_medical](qbx_medical/) | health, injuries and bleeding | QBCore and Qbox | [Qbox-project/qbx_medical d042aa77f467](https://github.com/Qbox-project/qbx_medical/tree/d042aa77f467033b3defc1200c5d232b92b04e2a) | GPL-3.0 | 3 | 2026-12-26 |
